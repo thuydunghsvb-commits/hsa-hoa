@@ -106,6 +106,12 @@ body.hasbar{padding-top:54px}
 #dr .dh{display:flex;align-items:center;gap:10px;margin-bottom:6px}#dr .dh b{flex:1;font-size:1.1rem}
 #dr .di{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 12px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-weight:650}
 #dr .di span{font-size:1.4rem;width:32px;text-align:center}#dr .di small{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
+#dr .ac{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+#dr .ac .who{display:flex;align-items:center;gap:10px}
+#dr .ac .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#5eead4,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1rem;flex:none}
+#dr .ac b{display:block;font-size:.95rem;word-break:break-word}#dr .ac small{display:block;color:var(--mut);font-size:.78rem;word-break:break-all}
+#dr .ac .rl{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:99px;background:rgba(94,234,212,.18);color:var(--a);font-size:.72rem;font-weight:700;width:max-content}
+#dr .ac .di .av{width:38px;height:38px;font-size:1.05rem;font-weight:800;color:#fff;border-radius:50%;background:linear-gradient(135deg,#5eead4,#8b5cf6);display:grid;place-items:center}
 html.lt #dr .dp{background:#fff}
 .bx{border:1px solid var(--line);background:var(--glass);border-radius:18px;margin:10px 0;overflow:hidden}
 .bxh{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:0;background:none;font-weight:700;font-size:1rem;text-align:left}
@@ -261,6 +267,21 @@ function zoom(src){const d=document.createElement('div');d.style.cssText='positi
 document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.zoom)zoom(t.src)});
 function mount(fn){REDRAW=fn;fn()}
 /* ====== THANH TRÊN CÙNG + MENU 3 GẠCH ====== */
+function acctInfo(){
+ let em='',nm=(typeof MY_NAME!=='undefined'&&MY_NAME)||(typeof PNAME!=='undefined'&&PNAME)||'';
+ try{const u=typeof _fb!=='undefined'&&_fb&&_fb.auth&&_fb.auth.currentUser;if(u){em=u.email||'';if(!nm)nm=u.displayName||(em.split('@')[0])}}catch(e){}
+ if(!nm)nm='Bạn';
+ const own=typeof IS_OWNER!=='undefined'&&IS_OWNER,role=own?'Chủ web':IS_ED?'Người dạy':'Học viên';
+ return{em,nm,role,web:typeof FBAUTH!=='undefined'}}
+function acctHTML(){const a=acctInfo();
+ return `<div class="ac"><button class="di" id="acbtn" style="margin-top:0"><span class="av">${esc(a.nm.trim().charAt(0).toUpperCase())}</span><div>${esc(a.nm)}<small>${a.role} · Xem tài khoản</small></div><i style="margin-left:auto;color:var(--a);font-style:normal">›</i></button></div>`}
+function accountPage(){const a=acctInfo();
+ mount(()=>{app.innerHTML=head('👤 Tài khoản',1)+`<div class="card" style="text-align:center;padding:22px 16px"><div class="av" style="width:72px;height:72px;font-size:2rem;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#5eead4,#8b5cf6);color:#fff;display:grid;place-items:center;font-weight:800">${esc(a.nm.trim().charAt(0).toUpperCase())}</div><h3 style="margin:0">${esc(a.nm)}</h3>${a.em?`<p class="sub" style="margin:4px 0 8px;word-break:break-all">${esc(a.em)}</p>`:''}<span class="rl" style="display:inline-block;padding:3px 12px;border-radius:99px;background:rgba(94,234,212,.18);color:var(--a);font-size:.8rem;font-weight:700">${a.role}</span></div>
+<div class="card"><div style="display:flex;justify-content:space-around;text-align:center"><div><b style="font-size:1.4rem;color:var(--c)">${STK.count||0}</b><div class="sub" style="margin:0">Chuỗi hiện tại (ngày)</div></div><div><b style="font-size:1.4rem;color:var(--c)">${STK.best||0}</b><div class="sub" style="margin:0">Chuỗi dài nhất (ngày)</div></div></div></div>
+${a.web?'<button class="btn" id="aclo" style="width:100%;margin-top:6px;background:rgba(239,68,68,.12);color:#ef4444;border:1px solid #ef444466">↩ Đăng xuất</button>':'<p class="sub" style="text-align:center">Bạn đang đăng nhập bằng tài khoản Claude của mình.</p>'}`;
+  $('#hm').onclick=home;
+  const lo=$('#aclo');if(lo)lo.onclick=async()=>{if(!confirm('Bạn muốn đăng xuất?'))return;lo.disabled=true;lo.textContent='Đang đăng xuất…';try{await FBAUTH.out()}catch(e){}location.reload()};
+  scrollTo(0,0)})}
 function startBar(){
  if(document.getElementById('tb'))return;
  document.body.classList.add('hasbar');
@@ -272,10 +293,11 @@ function startBar(){
  const items=[['🏠','Trang chủ','Lộ trình chuyên đề và đề thi',()=>home()],['📖','Lý thuyết rút gọn','Vô cơ, hữu cơ theo lớp',()=>pick('th')],['✍️','Luyện quiz theo chuyên đề','Trắc nghiệm và điền đáp số',()=>pick('qz')],['📝','Đề thi','Các đề do người dạy thêm',()=>examsPage()],['🧬','Bảng tuần hoàn','118 nguyên tố, bấm xem cấu hình e',()=>periodic()]];
  const open=()=>{const adm=typeof adminUsers==='function'&&typeof IS_OWNER!=='undefined'&&IS_OWNER;
   const all=adm?[...items,['👥','Quản lý người dạy','Cấp quyền cho giáo viên',()=>adminUsers()]]:items;
-  dr.innerHTML=`<div class="dv"></div><div class="dp"><div class="dh"><b>Menu</b><button class="ib" id="drx">✕</button></div>${all.map((x,i)=>`<button class="di" data-i="${i}"><span>${x[0]}</span><div>${x[1]}<small>${x[2]}</small></div></button>`).join('')}</div>`;
+  dr.innerHTML=`<div class="dv"></div><div class="dp"><div class="dh"><b>Menu</b><button class="ib" id="drx">✕</button></div>${all.map((x,i)=>`<button class="di" data-i="${i}"><span>${x[0]}</span><div>${x[1]}<small>${x[2]}</small></div></button>`).join('')}${acctHTML()}</div>`;
   dr.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>dr.classList.add('open')));
   dr.querySelector('.dv').onclick=close;dr.querySelector('#drx').onclick=close;
-  dr.querySelectorAll('.di').forEach(b=>b.onclick=()=>{close();all[+b.dataset.i][3]()})};
+  dr.querySelectorAll('.di').forEach(b=>b.onclick=()=>{close();all[+b.dataset.i][3]()});
+  const ab=dr.querySelector('#acbtn');if(ab)ab.onclick=()=>{close();accountPage()}};
  tb.querySelector('#tbm').onclick=open}
 function roadHTML(){
  const row=t=>{const nl=vis(CU.lessons).filter(x=>x.topic===t.id).length,nq=qTopic(t.id).length;return `<button class="row ready" data-r="${esc(t.id)}"><span class="n">${t.grade||''}</span><span><b>${esc(t.t)}</b><small>${nl} bài · ${nq} câu${t.draft?' · Nháp':''}</small></span><span class="go" style="margin-left:auto;color:var(--a)">›</span></button>`};
