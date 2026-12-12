@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSA Hoá · Ôn thi</title>
+<meta name="theme-color" content="#070b1a">
+<style>
+:root{--bg:#070b1a;--ink:#e8eefc;--mut:#93a2c7;--line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.07);--a:#5eead4;--b:#a78bfa;--c:#fbbf24;--ok:#34d399;--no:#fb7185}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#3b2a7a55,transparent),radial-gradient(900px 600px at -10% 20%,#0f766e44,transparent),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:520px;margin:0 auto;padding:14px 14px 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top h2{flex:1;margin:0;font-size:1.05rem;text-align:center}
+.ib{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);font-size:18px}
+.hero{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);padding:30px 20px 26px;background:linear-gradient(145deg,#1b1250,#0b3a46 70%);margin-bottom:16px;min-height:210px}
+.hero .t{position:absolute;width:46px;height:52px;border:1.5px solid #ffffff55;border-radius:9px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1;color:#fff;background:#ffffff14;animation:fl 7s ease-in-out infinite}
+.hero .t small{font-size:8px;font-weight:600;opacity:.7;margin-top:3px}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.hero .tx{position:relative;margin-top:84px}
+.chip{display:inline-block;font-size:.72rem;letter-spacing:.12em;font-weight:700;color:#0b1220;background:linear-gradient(90deg,var(--a),var(--c));padding:4px 10px;border-radius:99px}
+.hero h1{margin:8px 0 2px;font-size:2rem;line-height:1.1;background:linear-gradient(90deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#c7d2fe}
+.list{display:grid;gap:10px}
+.mode,.row{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px)}
+.mode .ic{font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#5eead433,#a78bfa33)}
+.mode b,.row b{display:block}.mode small,.row small{display:block;color:var(--mut);font-size:.82rem}
+.mode .go{margin-left:auto;color:var(--a);font-size:22px}
+.row.lock{opacity:.5}.row .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#ffffff14;flex:none}
+.row.ready .n{background:linear-gradient(135deg,var(--a),var(--b));color:#06121a}
+.sub{color:var(--mut);font-size:.88rem;margin:4px 2px 12px}
+.card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);border-radius:20px;padding:14px 16px;margin:12px 0}
+.card ul{margin:0;padding-left:20px}.card li{margin:7px 0}
+.pscroll{overflow-x:auto;margin:10px -6px 0;padding:0 6px 6px}.pt{display:grid;grid-template-columns:repeat(18,38px);grid-auto-rows:40px;gap:3px;width:max-content}.pe{border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);background:color-mix(in srgb,var(--pc) 16%,#0d1530);color:#fff;border-radius:8px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.pe i{font:600 .52rem system-ui;opacity:.7;font-style:normal}.pe b{font-size:.85rem}.pe.on{background:var(--pc);color:#06121a;box-shadow:0 0 12px var(--pc)}.pl{font-size:.6rem;opacity:.6;display:grid;place-items:center}.pleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:.72rem}.pleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.pd{display:flex;gap:12px;align-items:center}.pd .big{font-size:2.2rem;font-weight:800;min-width:56px}.pdet{margin:8px 0;padding:10px 12px;border-radius:12px;background:#ffffff0d}.gt{display:flex;gap:8px;margin-bottom:6px}.gt button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:inherit;font-weight:700}.gt button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#06121a}h3.h{margin:20px 2px 6px;color:var(--a);font-size:1rem}
+.fig{background:#0d1530;border-radius:14px;padding:6px;margin:4px 0}.fig svg{display:block;width:100%;height:auto}
+.say{border-top:1px dashed var(--line);margin-top:10px;padding-top:2px}.say ol{padding-left:20px;margin:8px 0 2px}.say li{margin:7px 0}.say li::marker{color:var(--a);font-weight:700}
+.f{white-space:nowrap;background:#ffffff12;border:1px solid var(--line);border-radius:8px;padding:1px 7px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.bar{height:6px;border-radius:9px;background:#ffffff18;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+.q{font-size:1.08rem;font-weight:650;margin:8px 0 14px}
+.o{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.o b{color:var(--a);margin-right:6px}
+.o.ok{border-color:var(--ok);background:#34d39922}.o.no{border-color:var(--no);background:#fb718522}
+.num{display:flex;gap:8px}.num input{flex:1;min-width:0;font:800 22px system-ui;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--line);background:#0d1530;color:var(--ink)}
+.btn{padding:12px 18px;border-radius:14px;border:0;font-weight:800;color:#06121a;background:linear-gradient(90deg,var(--a),var(--b))}
+.btn.g{background:var(--glass);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.exp{margin-top:12px;padding:12px 14px;border-radius:16px;background:#0d1530;border:1px solid var(--line)}.exp b.t{display:block;margin-bottom:4px}
+.big{font-size:3rem;text-align:center;margin:14px 0 4px}
+.ck{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:#ffffff0c}
+.ck b{color:var(--a);font-size:.84rem;display:block}.ck small{color:var(--mut)}
+details{border:1px solid var(--line);border-radius:18px;background:var(--glass);padding:4px 14px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0}
+.chipx{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#a78bfa33;color:#ddd6fe;margin-bottom:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.ctl button{padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#ffffff0c;font-size:.82rem}
+.lb{display:block;margin:14px 2px 4px;color:var(--mut);font-size:.85rem}input:not([type=radio]):not([type=file]),textarea,select{width:100%;font:inherit;color:var(--ink);background:#0d1530;border:1px solid var(--line);border-radius:12px;padding:10px}input[type=file]{width:100%;color:var(--mut)}
+.orow{display:flex;gap:8px;align-items:center;margin:6px 0}.orow input[type=radio]{width:22px;height:22px;accent-color:#5eead4}
+.fl{color:var(--a);font-weight:700;text-decoration:none;display:block}
+.msg{padding:6px 0}.msg.sub2{margin-left:14px;padding-left:10px;border-left:2px solid var(--line)}.msg.tch{border-left:2px solid var(--c);padding-left:10px;background:#fbbf2410;border-radius:8px}
+.mh{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.mh small{color:var(--mut);margin-left:auto;font-size:.75rem}.mt{margin:3px 0;word-break:break-word}.mb{display:flex;gap:6px}
+.ctlb{padding:4px 9px;border-radius:9px;border:1px solid var(--line);background:#ffffff0c;font-size:.78rem}.thr{padding:10px 14px}
+
+.gr{display:flex;gap:12px;align-items:center}.gr .fire{font-size:2.4rem;line-height:1;text-align:center}.gr .fire b{display:block;font-size:1.05rem;color:var(--c)}
+.gr h3{margin:0;font-size:1.15rem}.gr p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.wk{display:flex;justify-content:space-between;margin-top:12px}.wk div{text-align:center;font-size:.7rem;color:var(--mut)}.wk i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 3px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:15px}
+.wk i.on{background:linear-gradient(135deg,#fbbf24,#fb7185);border-color:transparent}.wk i.td{border-color:var(--a)}
+.nm{display:flex;gap:8px;margin-top:10px}.nm input{flex:1;min-width:0}
+.link{background:none;border:0;color:var(--a);font-size:.8rem;padding:0;margin-left:4px}
+#gus{position:fixed;left:0;top:0;z-index:41;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#gsv{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:40;overflow:visible}
+#gbub{position:fixed;left:0;top:0;z-index:42;background:#fff;color:#111827;font-weight:700;font-size:.8rem;padding:6px 10px;border-radius:12px;box-shadow:0 4px 14px #0006;opacity:0;transition:opacity .2s;pointer-events:none;max-width:70vw;width:max-content}
+#gbub.on{opacity:1}
+#fab{position:fixed;left:16px;bottom:18px;z-index:45;width:56px;height:56px}
+#fab .fb{position:absolute;left:0;bottom:0;width:56px;height:56px;border-radius:50%;border:1px solid #ffffff50;background:linear-gradient(135deg,var(--a),var(--b));color:#06121a;font-size:1.5rem;display:grid;place-items:center;box-shadow:0 6px 20px #0009,0 0 18px #5eead455;transition:transform .25s;padding:0}
+#fab.open .fb{transform:rotate(90deg)}
+#fab .sat{position:absolute;left:4px;bottom:4px;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#141b36;color:#fff;font-size:1.35rem;display:grid;place-items:center;padding:0;opacity:0;pointer-events:none;transform:translateY(0) scale(.3);transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .2s;box-shadow:0 6px 18px #0008}
+#fab .sat small{position:absolute;left:58px;white-space:nowrap;font-size:.8rem;font-weight:700;background:#141b36;border:1px solid #ffffff30;border-radius:10px;padding:4px 9px;color:#e8ecff}
+#fab.open .sat{opacity:1;pointer-events:auto}
+#fab.open .s1{transform:translateY(-68px) scale(1)}#fab.open .s2{transform:translateY(-126px) scale(1)}
+#aip{position:fixed;left:0;right:0;bottom:0;z-index:50;height:72vh;max-height:620px;background:#0d1530f2;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px 22px 0 0;display:none;flex-direction:column;box-shadow:0 -10px 40px #000a}
+#aip.on{display:flex}
+#aip .ah{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}#aip .ah b{flex:1}
+#aip .am{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+#aip .mg{max-width:86%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:.92rem;line-height:1.5}
+#aip .mg.u{align-self:flex-end;background:linear-gradient(135deg,var(--a),var(--b));color:#06121a;border-bottom-right-radius:5px}
+#aip .mg.a{align-self:flex-start;background:#ffffff14;border-bottom-left-radius:5px}
+#aip .ar{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--line)}#aip .ar input{flex:1;min-width:0}
+#aip .sg{display:flex;flex-wrap:wrap;gap:6px}#aip .sg button{font-size:.78rem;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:#ffffff10;color:inherit}
+html{--t:#e8eefc}
+html.lt{--bg:#f3f6fb;--ink:#14213d;--t:#14213d;--mut:#586a8c;--line:rgba(20,33,61,.15);--glass:#fff;--a:#0d9488;--b:#7c3aed;--c:#d97706;--ok:#059669;--no:#e11d48}
+html.lt body{background:radial-gradient(1000px 600px at 85% -10%,#c7d2fe99,transparent),radial-gradient(800px 500px at -10% 15%,#99f6e499,transparent),var(--bg)}
+html.lt .card,html.lt .mode,html.lt .row,html.lt details,html.lt .o,html.lt .ib{box-shadow:0 2px 10px #1e2a5216;backdrop-filter:none}
+html.lt .row .n{background:rgba(20,33,61,.08)}html.lt .row.ready .n{color:#fff}
+html.lt .btn,html.lt .gt button.on{color:#fff}html.lt .btn.g{color:var(--ink)}
+html.lt .f,html.lt .ck,html.lt .ctl button,html.lt .ctlb{background:rgba(20,33,61,.06)}html.lt .bar{background:rgba(20,33,61,.1)}
+html.lt .num input,html.lt input:not([type=radio]):not([type=file]),html.lt textarea,html.lt select{background:#fff;color:var(--ink)}
+html.lt .exp{background:#eef3fb}html.lt .chipx{background:#ede9fe;color:#4c1d95}
+html.lt .pe{background:color-mix(in srgb,var(--pc) 22%,#fff);color:#14213d;border-color:color-mix(in srgb,var(--pc) 70%,#fff)}html.lt .pe.on{background:var(--pc);color:#06121a}
+html.lt .pdet{background:rgba(20,33,61,.05)}html.lt .pd .big{filter:saturate(1.2) brightness(.85)}
+html.lt #aip{background:#fffffff5;color:var(--ink);box-shadow:0 -10px 40px #1e2a5233}html.lt #aip .mg.a{background:rgba(20,33,61,.07)}html.lt #aip .mg.u{color:#fff}html.lt #aip .sg button{background:#f1f5fb}
+html.lt #fab .sat,html.lt #fab .sat small{background:#fff;color:var(--ink);border-color:var(--line)}html.lt #fab .fb{color:#fff}
+html.lt .msg.tch{background:#fef3c7}html.lt .link{color:#0f766e}
+body.hasbar{padding-top:54px}
+#tb{position:fixed;left:0;right:0;top:0;height:54px;z-index:44;display:flex;align-items:center;gap:10px;padding:0 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#tb .hb{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;padding:0}
+#tb .hb svg{width:22px;height:22px}#tb b{font-size:1.02rem}#tb small{color:var(--mut);margin-left:auto;font-size:.78rem}
+#dr{position:fixed;inset:0;z-index:60;display:none}#dr.on{display:block}
+#dr .dv{position:absolute;inset:0;background:#0007;opacity:0;transition:opacity .25s}
+#dr .dp{position:absolute;left:0;top:0;bottom:0;width:80%;max-width:320px;background:#0d1530;border-right:1px solid var(--line);padding:16px 14px;transform:translateX(-100%);transition:transform .28s ease;display:flex;flex-direction:column;gap:8px;overflow:auto}
+#dr.open .dv{opacity:1}#dr.open .dp{transform:none}
+#dr .dh{display:flex;align-items:center;gap:10px;margin-bottom:6px}#dr .dh b{flex:1;font-size:1.1rem}
+#dr .di{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 12px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-weight:650}
+#dr .di span{font-size:1.4rem;width:32px;text-align:center}#dr .di small{display:block;font-weight:400;color:var(--mut);font-size:.78rem}
+html.lt #dr .dp{background:#fff}
+.bx{border:1px solid var(--line);background:var(--glass);border-radius:18px;margin:10px 0;overflow:hidden}
+.bxh{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:0;background:none;font-weight:700;font-size:1rem;text-align:left}
+.bxh small{margin-left:auto;color:var(--mut);font-weight:500;font-size:.82rem}.bxh i{font-style:normal;color:var(--a);font-size:1.3rem;transition:transform .2s}
+.bx.open .bxh i{transform:rotate(90deg)}.bxb{display:none;padding:0 12px 12px}.bx.open .bxb{display:block}
+.bxb .row{padding:9px 12px;border-radius:14px;box-shadow:none}.bxb .list{gap:6px}.bxb .sub{margin:8px 2px 6px}
+#gdlg{position:fixed;left:12px;right:12px;top:66px;max-width:440px;margin:0 auto;z-index:56;background:#0d1530;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:0 14px 40px #000a;animation:gdp .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes gdp{from{transform:translateY(-14px) scale(.96);opacity:0}}
+#gdlg .gh{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--a);font-size:.85rem}#gdlg .gh i{margin-left:auto;font-style:normal;color:var(--mut);font-weight:500}
+#gdlg .gt2{margin:8px 0 10px;font-size:1rem;line-height:1.5}
+#gdlg .gr2{font-size:.92rem;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;margin:0 0 10px}
+#gdlg .gc{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);font-weight:600}
+#gdlg .gs{background:none;border:0;color:var(--mut);font-size:.8rem;padding:6px 0 0}
+html.lt #gdlg{background:#fff}html.lt #gdlg .gr2{background:#eef3fb}
+</style></head><body><main id="app"></main>
+<script src="firebase-config.js"></script>
+<script>
+/* ====== KẾT NỐI FIREBASE (thay cho nền tảng Claude) ====== */
+const FBURL='https://www.gstatic.com/firebasejs/10.12.2/';
+let _fb=null,_role='student',_me=null;
+async function fbInit(){
+ if(_fb)return _fb;
+ const [A,Au,Fs]=await Promise.all([import(FBURL+'firebase-app.js'),import(FBURL+'firebase-auth.js'),import(FBURL+'firebase-firestore.js')]);
+ const app=A.initializeApp(FIREBASE_CONFIG);_fb={Au,Fs,auth:Au.getAuth(app),db:Fs.getFirestore(app)};
+ await new Promise(res=>{const u=Au.onAuthStateChanged(_fb.auth,x=>{u();res(x)})});
+ return _fb}
+const mapPath=p=>{p=p.replace(/^data\/users\//,'users/');const n=p.split('/').length;return n%2?p+'/main':p};
+const CONTENT=['lessons','questions','files','topics','exams'];
+async function ensureUser(u,name){
+ const {Fs,db}=_fb,ref=Fs.doc(db,'users/'+u.uid),sn=await Fs.getDoc(ref);
+ if(!sn.exists()){await Fs.setDoc(ref,{name:name||u.displayName||(u.email||'').split('@')[0]||'Học viên',role:'student',ts:Date.now()});
+  try{await Fs.setDoc(Fs.doc(db,'private/'+u.uid),{email:u.email||''})}catch(e){}}}
+async function loadRole(){
+ const {Fs,db,auth}=_fb;_role='student';const u=auth.currentUser;if(!u)return;
+ try{const sn=await Fs.getDoc(Fs.doc(db,'users/'+u.uid));if(sn.exists())_role=sn.data().role||'student'}catch(e){}}
+const isAdminNow=()=>{const u=_fb&&_fb.auth.currentUser;return !!u&&u.emailVerified&&(u.email||'').toLowerCase()===(ADMIN_EMAIL||'').toLowerCase()};
+const isTeacherNow=()=>isAdminNow()||_role==='teacher';
+const FBAUTH={
+ async google(){await fbInit();const {Au,auth}=_fb;const r=await Au.signInWithPopup(auth,new Au.GoogleAuthProvider());await ensureUser(r.user)},
+ async signUp(name,email,pw){await fbInit();const {Au,auth}=_fb;const r=await Au.createUserWithEmailAndPassword(auth,email,pw);try{await Au.updateProfile(r.user,{displayName:name})}catch(e){}await ensureUser(r.user,name)},
+ async signIn(email,pw){await fbInit();const {Au,auth}=_fb;const r=await Au.signInWithEmailAndPassword(auth,email,pw);await ensureUser(r.user)},
+ async reset(email){await fbInit();await _fb.Au.sendPasswordResetEmail(_fb.auth,email)},
+ async out(){await fbInit();await _fb.Au.signOut(_fb.auth)}};
+const profCache={};
+window.claude={use:async n=>{
+ const f=await fbInit();const {Fs,db,auth}=f;
+ if(n==='user'){await loadRole();return{
+   isOwner:async()=>isAdminNow(),canEdit:async()=>isTeacherNow(),id:async()=>auth.currentUser?auth.currentUser.uid:null,
+   profiles:async ids=>{const o={};await Promise.all(ids.map(async id=>{if(!profCache[id]){try{const sn=await Fs.getDoc(Fs.doc(db,'users/'+id));profCache[id]=sn.exists()?sn.data().name:''}catch(e){profCache[id]=''}}o[id]={id,name:profCache[id]||''}}));return o}}}
+ if(n==='db')return{
+   collection:k=>({onSnapshot:(next,err)=>{let q=Fs.collection(db,k);if(CONTENT.includes(k)&&!isTeacherNow())q=Fs.query(q,Fs.where('draft','==',false));return Fs.onSnapshot(q,sn=>next({docs:sn.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e=>{console.warn(k,e);if(err)err(e)})}}),
+   doc:p=>{const ref=Fs.doc(db,mapPath(p));return{get:async()=>{const sn=await Fs.getDoc(ref);return{exists:sn.exists(),data:()=>sn.data()}},set:d=>Fs.setDoc(ref,d),update:d=>Fs.updateDoc(ref,d),delete:()=>Fs.deleteDoc(ref)}}};
+ if(n==='assets')return isTeacherNow()?{upload:b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({id:r.result});r.onerror=rej;r.readAsDataURL(b)})}:null;
+ return null}};
+</script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('hsahoa-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hsahoa-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ====== HÌNH MINH HOẠ (SVG tự vẽ) ====== */
+const SVG={
+ph:`<svg viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".25" stop-color="#f59e0b"/><stop offset=".5" stop-color="#22c55e"/><stop offset=".75" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect x="30" y="90" width="580" height="34" rx="12" fill="url(#g)"/>
+${Array.from({length:15},(_,i)=>`<text x="${30+580/14*i}" y="150" fill="#cbd5e1" font-size="19" text-anchor="middle">${i}</text>`).join('')}
+<text x="30" y="30" fill="#fca5a5" font-size="20" font-weight="700">AXIT (pH &lt; 7)</text><text x="320" y="30" fill="#86efac" font-size="20" font-weight="700" text-anchor="middle">TRUNG TÍNH (pH = 7)</text><text x="610" y="30" fill="#c4b5fd" font-size="20" font-weight="700" text-anchor="end">BAZƠ (pH &gt; 7)</text>
+<line x1="320" y1="40" x2="320" y2="90" stroke="#fff" stroke-dasharray="4 4" opacity=".6"/>
+<g font-size="17" fill="#e2e8f0" text-anchor="middle"><text x="${30+580/14*1}" y="188">dịch vị</text><text x="${30+580/14*1}" y="208">dạ dày</text><text x="${30+580/14*2.5}" y="232">chanh</text><text x="${30+580/14*7}" y="188">nước</text><text x="${30+580/14*7}" y="208">tinh khiết</text><text x="${30+580/14*8.2}" y="232">nước biển</text><text x="${30+580/14*10.5}" y="188">xà phòng</text><text x="${30+580/14*13}" y="188">thuốc tẩy</text></g>
+<text x="320" y="276" fill="#93a2c7" font-size="17" text-anchor="middle">pH càng nhỏ: [H⁺] càng lớn. Mỗi bậc pH là gấp 10 lần.</text></svg>`,
+ion:`<svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+<rect x="6" y="6" width="388" height="150" rx="16" fill="#0f1b3d" stroke="#5eead4" stroke-opacity=".5"/><rect x="6" y="172" width="388" height="150" rx="16" fill="#0f1b3d" stroke="#fbbf24" stroke-opacity=".5"/>
+<text x="200" y="32" fill="#5eead4" font-size="17" font-weight="700" text-anchor="middle">Điện li MẠNH (vd HCl): phân li hoàn toàn</text>
+<text x="200" y="198" fill="#fbbf24" font-size="17" font-weight="700" text-anchor="middle">Điện li YẾU (vd CH₃COOH): phân li một phần</text>
+${[[45,70,'H⁺',0],[100,100,'Cl⁻',1],[160,66,'H⁺',0],[215,104,'Cl⁻',1],[270,70,'H⁺',0],[330,100,'Cl⁻',1],[60,128,'H⁺',0],[190,134,'Cl⁻',1],[320,132,'H⁺',0]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${p[3]?'#38bdf8':'#fb7185'}"/><text x="${p[0]}" y="${p[1]+5}" font-size="14" font-weight="700" text-anchor="middle" fill="#06121a">${p[2]}</text>`).join('')}
+${[[70,240],[190,236],[310,244],[100,288]].map(p=>`<rect x="${p[0]-46}" y="${p[1]-15}" width="92" height="30" rx="15" fill="#a78bfa"/><text x="${p[0]}" y="${p[1]+5}" font-size="14" font-weight="700" text-anchor="middle" fill="#14052e">CH₃COOH</text>`).join('')}
+<rect x="254" y="274" width="100" height="30" rx="15" fill="#818cf8"/><text x="304" y="294" font-size="14" font-weight="700" text-anchor="middle" fill="#0b0b3b">CH₃COO⁻</text><circle cx="196" cy="290" r="15" fill="#fb7185"/><text x="196" y="295" font-size="13" font-weight="700" text-anchor="middle" fill="#2b0610">H⁺</text></svg>`
+};
+
+/* ====== NỘI DUNG CÁC CHUYÊN ĐỀ ====== */
+let TOPICS=[];const GROUPS=[{k:'vc',t:'⚗️ Vô cơ'},{k:'hc',t:'🧪 Hữu cơ'}];let PK='vc';
+const topicsOf=(grp,grade)=>TOPICS.filter(t=>t.grp===grp&&t.grade===grade);
+function mkTopics(){TOPICS=vis(CU.topics||[]).slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).map(x=>({id:x.id,t:x.name,grp:x.grp,grade:x.grade,draft:x.draft}))}
+
+const LES={1:[
+['p',["Chất điện li mạnh phân li hoàn toàn (dùng mũi tên →): axit mạnh (HCl, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, HClO<sub>4</sub>), bazơ mạnh (NaOH, KOH, Ba(OH)<sub>2</sub>, Ca(OH)<sub>2</sub>) và hầu hết muối tan.","Chất điện li yếu chỉ phân li một phần (dùng ⇌): axit yếu (CH<sub>3</sub>COOH, HF, H<sub>2</sub>S, HClO), bazơ yếu (NH<sub>3</sub>) và nước."]],
+['f','ion',["Khung trên: HCl trong nước chỉ còn ion H⁺ và Cl⁻, không còn phân tử HCl nên tính [H⁺] thẳng từ nồng độ axit.","Khung dưới: CH₃COOH phần lớn vẫn là phân tử, chỉ một ít phân li ra H⁺ và CH₃COO⁻. Vì vậy axit yếu có [H⁺] nhỏ hơn nhiều so với nồng độ axit.","Hệ quả khi làm bài: axit mạnh và bazơ mạnh thì tính pH trực tiếp. Axit yếu cần hằng số phân li Ka (đề cho)."]],
+['p',["Nước là chất điện li rất yếu. Ở 25 °C: <span class='f'>[H⁺]·[OH⁻] = 10⁻¹⁴</span>. Suy ra pH + pOH = 14.","<span class='f'>pH = −lg[H⁺]</span>. Ngược lại [H⁺] = 10<sup>−pH</sup>."]],
+['f','ph',["Nhìn thang pH: bên trái là axit (nhiều H⁺), bên phải là bazơ (nhiều OH⁻), giữa là nước tinh khiết pH = 7.","Mỗi bậc pH khác nhau là gấp 10 lần nồng độ H⁺. pH 2 có [H⁺] gấp 10 lần pH 3.","Mẹo nhớ: pH giảm thì dung dịch chua hơn. Muốn tăng pH thì thêm bazơ hoặc pha loãng axit (pha loãng mãi cũng không vượt 7)."]],
+['p',["Muối của axit mạnh + bazơ mạnh (NaCl, KNO<sub>3</sub>): môi trường trung tính, pH = 7.","Muối của axit mạnh + bazơ yếu (NH<sub>4</sub>Cl): môi trường axit, pH &lt; 7.","Muối của bazơ mạnh + axit yếu (CH<sub>3</sub>COONa): môi trường bazơ, pH &gt; 7.","Mẹo nhớ: &quot;mạnh thắng&quot;. Gốc nào mạnh hơn thì dung dịch mang tính chất của gốc đó."],],
+['p',["Phản ứng trao đổi ion trong dung dịch xảy ra khi tạo <b>kết tủa</b>, <b>chất khí</b> hoặc <b>chất điện li yếu</b>. Các ion tạo ra một trong ba thứ đó thì không cùng tồn tại trong một dung dịch (vd Ba²⁺ với SO₄²⁻).","Phương trình ion thu gọn chỉ giữ lại các ion thật sự tham gia. H⁺ + OH⁻ → H<sub>2</sub>O là của axit mạnh với bazơ mạnh tan."]],
+['p',["<b>Trộn axit với bazơ:</b> tính n(H⁺) = V·C<sub>axit</sub>·(số H) và n(OH⁻) tương tự. Chất nào dư thì quyết định pH, chia cho tổng thể tích rồi tính.","<b>Pha loãng:</b> n không đổi, V tăng n lần thì nồng độ giảm n lần. Với axit mạnh, pH tăng thêm lg n."]]
+]};
+
+LES[13]=[
+['p',["Nguyên tử gồm <b>hạt nhân</b> (proton p mang điện +, nơtron n không mang điện) và <b>vỏ</b> chứa electron e mang điện −.","Số hiệu nguyên tử <span class='f'>Z = số p = số e</span>. Số khối <span class='f'>A = Z + N</span> (N là số nơtron). Khối lượng p ≈ n ≈ 1 u, còn e rất nhỏ nên coi khối lượng nguyên tử tập trung ở hạt nhân.","Kí hiệu <sup>A</sup><sub>Z</sub>X. Ví dụ <sup>23</sup><sub>11</sub>Na có 11 p, 11 e, 12 n."]],
+['p',["<b>Đồng vị</b> là các nguyên tử có <b>cùng Z (cùng số p) nhưng khác N</b>, nên khác số khối A. Tính chất hoá học giống nhau vì cùng số e.","Ví dụ hiđro có 3 đồng vị: <sup>1</sup>H (không có n), <sup>2</sup>H (đơteri, 1 n), <sup>3</sup>H (triti, 2 n). Clo có <sup>35</sup>Cl và <sup>37</sup>Cl.","Một nguyên tố có nhiều đồng vị thì có nhiều loại phân tử khác nhau (vd HCl có thể là H<sup>35</sup>Cl, H<sup>37</sup>Cl, D<sup>35</sup>Cl, …)."]],
+['p',["<b>Nguyên tử khối trung bình:</b> <span class='f'>M̄ = (a₁·A₁ + a₂·A₂ + …) / 100</span> với a là % số nguyên tử của từng đồng vị.","Ví dụ clo: 75,77% <sup>35</sup>Cl và 24,23% <sup>37</sup>Cl nên M̄ = (35·75,77 + 37·24,23)/100 ≈ 35,48.","Bài ngược: biết M̄ và hai đồng vị thì gọi % đồng vị này là x, đồng vị kia là 100 − x rồi giải phương trình. Có thể dùng đường chéo."]],
+['p',["Electron xếp vào các phân lớp theo thứ tự năng lượng tăng: <span class='f'>1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s …</span>. Số e tối đa: s là 2, p là 6, d là 10, f là 14.","Cấu hình bất thường cần nhớ: Cr là [Ar]3d⁵4s¹ và Cu là [Ar]3d¹⁰4s¹ (để đạt phân lớp d bán bão hoà hoặc bão hoà).","Số e lớp ngoài cùng: 1 đến 3 thường là kim loại (trừ H, He, B), 5 đến 7 thường là phi kim, 8 là khí hiếm (He là 2), 4 có thể là kim loại hoặc phi kim.","Tạo ion: kim loại nhường e thành cation (Na → Na⁺ + e), phi kim nhận e thành anion (Cl + e → Cl⁻). Kim loại chuyển tiếp mất e lớp ngoài cùng trước, ví dụ Fe²⁺ mất 2e ở 4s."]]];
+LES[14]=[
+['pt'],
+['p',["Nguyên tắc sắp xếp: theo <b>Z tăng dần</b>; các nguyên tố có <b>cùng số lớp e</b> xếp thành một <b>chu kì</b> (hàng ngang); các nguyên tố có <b>cấu hình e lớp ngoài cùng tương tự</b> xếp thành một <b>nhóm</b> (cột dọc).","Bảng có 7 chu kì và 18 cột. <span class='f'>Số thứ tự chu kì = số lớp e</span>. Chu kì 1, 2, 3 là chu kì nhỏ, các chu kì còn lại là chu kì lớn.","Nhóm A (IA đến VIIIA) gồm nguyên tố s và p: <span class='f'>số thứ tự nhóm = số e lớp ngoài cùng</span> (trừ He). Nhóm B gồm nguyên tố d và f (kim loại chuyển tiếp)."]],
+['p',["<b>Quy luật biến đổi</b> (Z tăng):","Trong một <b>chu kì</b>, từ trái sang phải: bán kính nguyên tử giảm, độ âm điện tăng, tính kim loại giảm, tính phi kim tăng, tính axit của oxit và hiđroxit tăng, tính bazơ giảm.","Trong một <b>nhóm A</b>, từ trên xuống: bán kính nguyên tử tăng, độ âm điện giảm, tính kim loại tăng, tính phi kim giảm, tính bazơ của oxit và hiđroxit tăng.","Mẹo: phi kim mạnh nhất là F (góc trên bên phải, trừ khí hiếm), kim loại mạnh nhất là Cs hoặc Fr (góc dưới bên trái)."]],
+['p',["<b>Hoá trị cao nhất với oxi = số thứ tự nhóm A</b>. Công thức oxit cao nhất: R₂O<sub>n</sub> (n là số nhóm, ví dụ N₂O₅, SO₃, Cl₂O₇).","Với nguyên tố phi kim nhóm IVA đến VIIA: <span class='f'>hoá trị với H = 8 − số nhóm</span> (CH₄, NH₃, H₂S, HCl).","Dạng bài hay gặp: cho tổng số hạt của nguyên tử rồi tìm Z. Dùng p + e + n = 2Z + N và điều kiện Z ≤ N ≤ 1,5Z để giới hạn Z."]]];
+LES[15]=[
+['p',["Nguyên tử liên kết để đạt cấu hình bền của khí hiếm (<b>quy tắc bát tử</b>, 8 e lớp ngoài cùng; H đạt 2 e).","Hiệu độ âm điện Δχ giúp dự đoán loại liên kết: <b>Δχ ≥ 1,7</b> liên kết ion; <b>0,4 ≤ Δχ &lt; 1,7</b> cộng hoá trị phân cực; <b>Δχ &lt; 0,4</b> cộng hoá trị không cực."]],
+['p',["<b>Liên kết ion:</b> kim loại điển hình nhường e, phi kim điển hình nhận e, tạo cation và anion hút nhau bằng lực tĩnh điện (NaCl, MgO, CaF₂).","Hợp chất ion là chất rắn, nhiệt độ nóng chảy cao, tan trong nước hoặc nóng chảy thì dẫn điện.","<b>Liên kết cộng hoá trị:</b> các nguyên tử dùng chung cặp e. Không cực: H₂, Cl₂, N₂, O₂, CH₄. Phân cực: HCl, H₂O, NH₃, CO₂ (từng liên kết).","Liên kết đơn có 1 liên kết σ. Liên kết đôi có 1σ + 1π (O=O, C=C). Liên kết ba có 1σ + 2π (N≡N, C≡C). Liên kết σ bền hơn π."]],
+['p',["<b>Liên kết cho – nhận</b> là liên kết cộng hoá trị mà cặp e dùng chung do một nguyên tử bỏ ra, ví dụ NH₄⁺ (N cho cặp e cho H⁺) và H₃O⁺.","<b>Liên kết hiđro</b> hình thành giữa nguyên tử H đã gắn với F, O, N (rất âm điện) và nguyên tử F, O, N của phân tử khác. Nhờ đó H₂O, HF, NH₃, ancol, axit cacboxylic có nhiệt độ sôi cao bất thường so với phân tử cùng khối lượng.","<b>Liên kết kim loại:</b> các cation kim loại ở nút mạng liên kết với nhau nhờ các e tự do, giải thích tính dẫn điện, dẫn nhiệt, dẻo và ánh kim."]],
+['p',["<b>Các loại tinh thể:</b> ion (NaCl, nhiệt độ nóng chảy cao), nguyên tử (kim cương, SiO₂, rất cứng, nóng chảy rất cao), phân tử (đá khô CO₂, I₂, băng phiến, nóng chảy thấp, dễ thăng hoa), kim loại (Na, Fe, Cu).","Mẹo so sánh nhiệt độ sôi: nguyên tử &gt; ion &gt; phân tử có liên kết hiđro &gt; phân tử thường (khối lượng càng lớn thì càng cao)."]]];
+
+const QS=[
+{id:'m1',t:'mc',q:"Chất nào sau đây là chất điện li mạnh?",o:["CH<sub>3</sub>COOH","HF","Ba(OH)<sub>2</sub>","H<sub>2</sub>S"],a:2,e:"Ba(OH)₂ là bazơ mạnh nên phân li hoàn toàn. CH₃COOH, HF, H₂S đều là axit yếu."},
+{id:'m2',t:'mc',q:"Dung dịch HCl 0,01M có pH bằng",o:["1","2","12","0,01"],a:1,e:"HCl là axit mạnh nên [H⁺] = 0,01 = 10⁻². pH = 2."},
+{id:'m3',t:'mc',q:"Dung dịch Ba(OH)<sub>2</sub> 0,005M có pH bằng",o:["2","11","12","13"],a:2,e:"Ba(OH)₂ cho 2 nhóm OH nên [OH⁻] = 0,01. pOH = 2 và pH = 14 − 2 = 12."},
+{id:'m4',t:'mc',q:"Dung dịch nào sau đây có pH lớn hơn 7?",o:["NH<sub>4</sub>Cl","CH<sub>3</sub>COONa","NaCl","KNO<sub>3</sub>"],a:1,e:"CH₃COONa là muối của bazơ mạnh (NaOH) với axit yếu (CH₃COOH) nên có môi trường bazơ. NH₄Cl có môi trường axit, NaCl và KNO₃ trung tính."},
+{id:'m5',t:'mc',q:"Trộn 100 mL dung dịch HCl 0,1M với 100 mL dung dịch NaOH 0,2M. Dung dịch thu được có pH gần nhất với giá trị nào?",o:["1,30","7,00","12,70","13,00"],a:2,e:"n(H⁺) = 0,01 mol, n(OH⁻) = 0,02 mol nên dư 0,01 mol OH⁻ trong 0,2 L. [OH⁻] = 0,05 nên pOH ≈ 1,30 và pH ≈ 12,70."},
+{id:'m6',t:'mc',q:"Pha loãng 10 mL dung dịch HCl có pH = 2 bằng nước để được 100 mL. Dung dịch mới có pH bằng",o:["1","3","4","0,2"],a:1,e:"Thể tích tăng 10 lần nên [H⁺] giảm 10 lần, từ 10⁻² xuống 10⁻³. pH = 3."},
+{id:'m7',t:'mc',q:"Cặp ion nào sau đây KHÔNG cùng tồn tại trong một dung dịch?",o:["Na⁺ và Cl⁻","Ba²⁺ và SO<sub>4</sub>²⁻","K⁺ và NO<sub>3</sub>⁻","NH<sub>4</sub>⁺ và Cl⁻"],a:1,e:"Ba²⁺ kết hợp SO₄²⁻ tạo kết tủa BaSO₄ nên hai ion này không cùng tồn tại."},
+{id:'m8',t:'mc',q:"Phương trình ion thu gọn H⁺ + OH⁻ → H<sub>2</sub>O ứng với phản ứng nào sau đây?",o:["CH<sub>3</sub>COOH + NaOH","Mg(OH)<sub>2</sub> + HCl","HCl + NaOH","NH<sub>3</sub> + HCl"],a:2,e:"Chỉ phản ứng giữa axit mạnh tan và bazơ mạnh tan (HCl + NaOH) mới rút gọn đúng như vậy. CH₃COOH là axit yếu, Mg(OH)₂ là chất kết tủa, NH₃ là bazơ yếu."},
+{id:'n1',t:'num',q:"Dung dịch H<sub>2</sub>SO<sub>4</sub> 0,005M (coi điện li hoàn toàn cả hai nấc) có pH bằng bao nhiêu?",v:2,tol:0.05,e:"Mỗi phân tử cho 2 H⁺ nên [H⁺] = 0,01. pH = 2."},
+{id:'n2',t:'num',q:"Hoà tan 0,4 g NaOH vào nước được 1 lít dung dịch. pH của dung dịch bằng bao nhiêu? (Na = 23, O = 16, H = 1)",v:12,tol:0.05,e:"n(NaOH) = 0,4 / 40 = 0,01 mol. [OH⁻] = 0,01 nên pOH = 2 và pH = 12."},
+{id:'n3',t:'num',q:"Trộn 200 mL dung dịch HCl 0,1M với 300 mL dung dịch NaOH 0,1M. pH của dung dịch thu được là bao nhiêu? (làm tròn 1 chữ số thập phân)",v:12.3,tol:0.06,e:"n(H⁺) = 0,02 mol, n(OH⁻) = 0,03 mol nên dư 0,01 mol OH⁻ trong 0,5 L. [OH⁻] = 0,02 nên pOH ≈ 1,70 và pH ≈ 12,3."},
+{id:'n4',t:'num',q:"Cần bao nhiêu mL dung dịch NaOH 0,1M để trung hoà vừa đủ 20 mL dung dịch HCl 0,2M?",v:40,tol:0.01,e:"n(HCl) = 0,02 × 0,2 = 0,004 mol. Cần 0,004 mol NaOH nên V = 0,004 / 0,1 = 0,04 L = 40 mL."},
+{id:'a1',topic:13,t:'mc',q:"Nguyên tử <sup>27</sup><sub>13</sub>Al có số nơtron là",o:["13","14","27","40"],a:1,e:"N = A − Z = 27 − 13 = 14."},
+{id:'a2',topic:13,t:'mc',q:"Hai nguyên tử là đồng vị của nhau khi chúng có",o:["cùng số khối","cùng số nơtron","cùng số proton, khác số nơtron","cùng số proton, cùng số nơtron"],a:2,e:"Đồng vị: cùng Z (số p) nhưng khác N nên khác số khối A."},
+{id:'a3',topic:13,t:'mc',q:"Cấu hình electron của Cr (Z = 24) là",o:["[Ar]3d⁴4s²","[Ar]3d⁵4s¹","[Ar]3d⁶","[Ar]4s²4p⁴"],a:1,e:"Cr là trường hợp bất thường: một e ở 4s chuyển sang 3d để có phân lớp 3d bán bão hoà, nên [Ar]3d⁵4s¹."},
+{id:'a4',topic:13,t:'num',q:"Đồng có hai đồng vị <sup>63</sup>Cu (73%) và <sup>65</sup>Cu (27%). Nguyên tử khối trung bình của Cu bằng bao nhiêu? (làm tròn 1 chữ số thập phân)",v:63.5,tol:0.06,e:"M̄ = (63·73 + 65·27)/100 = (4599 + 1755)/100 = 63,54 ≈ 63,5."},
+{id:'b1',topic:14,t:'mc',q:"Nguyên tố X có cấu hình e lớp ngoài cùng là 3s²3p⁴. X thuộc",o:["chu kì 3, nhóm IVA","chu kì 3, nhóm VIA","chu kì 4, nhóm VIA","chu kì 2, nhóm VIA"],a:1,e:"3 lớp e nên chu kì 3. Lớp ngoài cùng có 2 + 4 = 6 e nên nhóm VIA (là lưu huỳnh)."},
+{id:'b2',topic:14,t:'mc',q:"Trong một chu kì, theo chiều Z tăng dần thì",o:["bán kính nguyên tử tăng","độ âm điện giảm","tính phi kim tăng","tính kim loại tăng"],a:2,e:"Trong chu kì từ trái sang phải: bán kính giảm, độ âm điện tăng, tính phi kim tăng, tính kim loại giảm."},
+{id:'b3',topic:14,t:'mc',q:"Nguyên tố R thuộc nhóm VA. Công thức oxit cao nhất và hợp chất khí với hiđro của R lần lượt là",o:["R₂O₃ và RH₃","R₂O₅ và RH₃","RO₂ và RH₄","R₂O₅ và RH₅"],a:1,e:"Hoá trị cao nhất với O là 5 nên oxit R₂O₅. Hoá trị với H là 8 − 5 = 3 nên RH₃ (như N₂O₅ và NH₃)."},
+{id:'b4',topic:14,t:'num',q:"Nguyên tử của nguyên tố X có tổng số hạt p, n, e là 40, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 12. Số hiệu nguyên tử Z của X bằng bao nhiêu?",v:13,tol:0.01,e:"2Z + N = 40 và 2Z − N = 12. Cộng hai vế: 4Z = 52 nên Z = 13 (là nhôm)."},
+{id:'c1',topic:15,t:'mc',q:"Liên kết trong phân tử nào sau đây là liên kết ion?",o:["HCl","H₂O","NaCl","CO₂"],a:2,e:"NaCl gồm kim loại điển hình (Na) và phi kim điển hình (Cl), Δχ lớn nên là liên kết ion. Các chất còn lại là cộng hoá trị phân cực."},
+{id:'c2',topic:15,t:'mc',q:"Phân tử N₂ có liên kết ba gồm",o:["3 liên kết σ","1 liên kết σ và 2 liên kết π","2 liên kết σ và 1 liên kết π","3 liên kết π"],a:1,e:"Liên kết ba gồm 1 liên kết σ và 2 liên kết π."},
+{id:'c3',topic:15,t:'mc',q:"Chất nào sau đây có nhiệt độ sôi cao nhất do tạo được liên kết hiđro giữa các phân tử?",o:["CH₄","H₂S","H₂O","HCl"],a:2,e:"O rất âm điện nên H₂O tạo liên kết hiđro, làm nhiệt độ sôi cao bất thường so với H₂S, HCl, CH₄."},
+{id:'c4',topic:15,t:'mc',q:"Trong ion NH₄⁺ có bao nhiêu liên kết cho – nhận?",o:["0","1","2","4"],a:1,e:"N dùng cặp e riêng cho H⁺ tạo 1 liên kết cho – nhận, 3 liên kết còn lại là cộng hoá trị thường (4 liên kết N–H giống hệt nhau)."},
+];
+const qById=id=>QS.find(q=>q.id===id);
+
+/* ====== GIAO DIỆN ====== */
+const TILES=[['H','1',6,10,0],['O','8',68,14,1.4],['Na','11',24,40,2.6],['Cl','17',82,52,.7],['C','6',48,8,3.4],['Fe','26',58,50,4.1]];
+const THEME={get(){try{return localStorage.getItem("hsa-theme")||"light"}catch(e){return"light"}},set(v){try{localStorage.setItem("hsa-theme",v)}catch(e){}},apply(){document.documentElement.classList.toggle("lt",this.get()==="light")}};THEME.apply();
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chem=t=>esc(t).replace(/-&gt;/g,'→').replace(/&lt;=&gt;/g,'⇌').replace(/\^([+-]?\d*[+-]?)/g,'<sup>$1</sup>').replace(/([A-Za-z\)])(\d?)([+-])(?=$|[\s,.;:)])/g,(m,a,d,sg)=>a+'<sup>'+d+sg+'</sup>').replace(/([A-Z][a-z]?|\))(\d+)/g,'$1<sub>$2</sub>');
+let DB=null,ASSETS=null,USER=null,MYID=null,IS_ED=false,CU={lessons:[],questions:[],files:[],topics:[],exams:[]},QA=[],TA=[],REDRAW=null,REPLY='';
+const vis=a=>a.filter(x=>IS_ED||!x.draft);
+const imgTag=id=>id?`<div class="fig"><img src="${esc(/^data:image\//.test(id)?id:'')}" style="width:100%;border-radius:10px;display:block;cursor:zoom-in" data-zoom="1" alt=""></div>`:'';
+function norm(k,x){
+ if(k==='questions'){const o=(x.o||[]).map(chem);return {...x,id:'u_'+x.id,rid:x.id,custom:1,q:chem(x.q),o,e:chem(x.e||''),a:x.t==='mc'?x.a:undefined,v:x.v,tol:x.tol||0.05}}
+ return {...x,rid:x.id}}
+const allQ=()=>[...QS,...CU.questions.map(x=>norm('questions',x))];
+const qOf=id=>allQ().find(q=>q.id===id);
+const qTopic=t=>vis(allQ()).filter(q=>q.topic===t);
+function head(t,back){return `<div class="top"><button class="ib" id="hm">${back?'‹':'🏠'}</button><h2>${t}</h2><span class="ib" style="visibility:hidden"></span></div>`}
+function zoom(src){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:50;background:#000d;display:grid;place-items:center;padding:8px';d.innerHTML=`<img src="${src}" style="max-width:100%;max-height:100%;border-radius:8px">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.zoom)zoom(t.src)});
+function mount(fn){REDRAW=fn;fn()}
+/* ====== THANH TRÊN CÙNG + MENU 3 GẠCH ====== */
+function startBar(){
+ if(document.getElementById('tb'))return;
+ document.body.classList.add('hasbar');
+ const tb=document.createElement('div');tb.id='tb';
+ tb.innerHTML=`<button class="hb" id="tbm" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>⚗️ HSA Hoá</b><small>Ôn thi</small>`;
+ document.body.appendChild(tb);
+ const dr=document.createElement('div');dr.id='dr';document.body.appendChild(dr);
+ const close=()=>{dr.classList.remove('open');setTimeout(()=>dr.classList.remove('on'),280)};
+ const items=[['🏠','Trang chủ','Lộ trình chuyên đề và đề thi',()=>home()],['📖','Lý thuyết rút gọn','Vô cơ, hữu cơ theo lớp',()=>pick('th')],['✍️','Luyện quiz theo chuyên đề','Trắc nghiệm và điền đáp số',()=>pick('qz')],['📝','Đề thi','Các đề do người dạy thêm',()=>examsPage()],['🧬','Bảng tuần hoàn','118 nguyên tố, bấm xem cấu hình e',()=>periodic()]];
+ const open=()=>{const adm=typeof adminUsers==='function'&&typeof IS_OWNER!=='undefined'&&IS_OWNER;
+  const all=adm?[...items,['👥','Quản lý người dạy','Cấp quyền cho giáo viên',()=>adminUsers()]]:items;
+  dr.innerHTML=`<div class="dv"></div><div class="dp"><div class="dh"><b>Menu</b><button class="ib" id="drx">✕</button></div>${all.map((x,i)=>`<button class="di" data-i="${i}"><span>${x[0]}</span><div>${x[1]}<small>${x[2]}</small></div></button>`).join('')}</div>`;
+  dr.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>dr.classList.add('open')));
+  dr.querySelector('.dv').onclick=close;dr.querySelector('#drx').onclick=close;
+  dr.querySelectorAll('.di').forEach(b=>b.onclick=()=>{close();all[+b.dataset.i][3]()})};
+ tb.querySelector('#tbm').onclick=open}
+function roadHTML(){
+ const row=t=>{const nl=vis(CU.lessons).filter(x=>x.topic===t.id).length,nq=qTopic(t.id).length;return `<button class="row ready" data-r="${esc(t.id)}"><span class="n">${t.grade||''}</span><span><b>${esc(t.t)}</b><small>${nl} bài · ${nq} câu${t.draft?' · Nháp':''}</small></span><span class="go" style="margin-left:auto;color:var(--a)">›</span></button>`};
+ return GROUPS.map(g=>{
+  const sec=[10,11,12].map(gr=>{const L=topicsOf(g.k,gr);return L.length?`<div class="sub" style="font-weight:700">Lớp ${gr}</div><div class="list">${L.map(row).join('')}</div>`:''}).join('');
+  const n=TOPICS.filter(t=>t.grp===g.k).length;
+  return boxH(g.k,g.t,n?n+' chuyên đề':'Chưa có',(sec||'<p class="sub" style="margin:4px 2px">Chưa có chuyên đề.</p>')+(IS_ED?`<button class="btn g atp" data-g="${g.k}" style="width:100%;margin-top:10px">➕ Thêm chuyên đề ${g.k==='vc'?'vô cơ':'hữu cơ'}</button>`:''))}).join('')}
+let HOPEN={vc:0,hc:0,ex:0};
+const boxH=(k,title,count,body)=>`<div class="bx${HOPEN[k]?' open':''}" data-bx="${k}"><button class="bxh"><span>${title}</span><small>${count}</small><i>›</i></button><div class="bxb">${body}</div></div>`;
+function examsHTML(){
+ const L=vis(CU.exams||[]).slice().sort((a,b)=>(a.ts||0)-(b.ts||0));
+ const row=e=>{const n=vis(allQ()).filter(q=>q.exam===e.id).length;return `<button class="row ready" data-e="${esc(e.id)}"><span class="n">📝</span><span><b>${esc(e.title)}</b><small>${n} câu${e.minutes?' · '+e.minutes+' phút':''}${e.draft?' · Nháp':''}</small></span><span class="go" style="margin-left:auto;color:var(--a)">›</span></button>`};
+ return `<h3 class="h" style="margin-top:20px">📝 Đề thi</h3>`+(L.length?`<div class="list">${L.map(row).join('')}</div>`:'<p class="sub" style="margin:0">Chưa có đề thi.</p>')+(IS_ED?`<button class="btn g" id="aex" style="width:100%;margin-top:12px">➕ Thêm đề thi</button>`:'')}
+function examBox(){
+ const L=vis(CU.exams||[]).slice().sort((a,b)=>(a.ts||0)-(b.ts||0));
+ const row=e=>{const n=vis(allQ()).filter(q=>q.exam===e.id).length;return `<button class="row ready" data-e="${esc(e.id)}"><span class="n">📝</span><span><b>${esc(e.title)}</b><small>${n} câu${e.minutes?' · '+e.minutes+' phút':''}${e.draft?' · Nháp':''}</small></span><span class="go" style="margin-left:auto;color:var(--a)">›</span></button>`};
+ return boxH('ex','📝 Đề thi',L.length?L.length+' đề':'Chưa có',(L.length?`<div class="list" style="margin-top:4px">${L.map(row).join('')}</div>`:'<p class="sub" style="margin:4px 2px">Chưa có đề thi.</p>')+(IS_ED?`<button class="btn g" id="aex" style="width:100%;margin-top:10px">➕ Thêm đề thi</button>`:''))}
+function wireRoad(){
+ app.querySelectorAll('[data-bx]').forEach(el=>el.querySelector('.bxh').onclick=()=>{const k=el.dataset.bx;HOPEN[k]=HOPEN[k]?0:1;el.classList.toggle('open',!!HOPEN[k])});
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>theory(b.dataset.r));
+ app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>examView(b.dataset.e));
+ app.querySelectorAll('.atp').forEach(b=>b.onclick=()=>topicForm({grp:b.dataset.g},home));
+ const e=$('#aex');if(e)e.onclick=()=>examForm({},home)}
+function examsPage(){mount(()=>{app.innerHTML=head('📝 Đề thi',1)+examsHTML();$('#hm').onclick=home;wireRoad();scrollTo(0,0)})}
+function periodic(){mount(()=>{app.innerHTML=head('🧬 Bảng tuần hoàn',1)+ptHTML();$('#hm').onclick=home;wirePT();scrollTo(0,0)})}
+async function attachSave(key,owner,pub,msg){
+ const t=document.getElementById('at_l');const lines=t?t.value.split('\n').map(s=>s.trim()).filter(Boolean):[];
+ for(let i=0;i<lines.length;i++){const q=lines[i].split('|').map(s=>s.trim());const url=q.length>1?q[1]:q[0],title=q.length>1?q[0]:'Tài liệu';
+  if(!/^https:\/\//.test(url))throw new Error('Link cần bắt đầu bằng https:// (dòng '+(i+1)+')');
+  msg.textContent='Đang lưu tài liệu '+(i+1)+'/'+lines.length+'…';
+  await DB.doc('files/f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).set({title:title.slice(0,80)||'Tài liệu',url,[key]:owner,draft:!pub,ts:Date.now()+i})}}
+const fileCard=x=>`<div class="card"><a class="fl" href="${esc(/^https:\/\//.test(x.url||'')?x.url:'#')}" target="_blank" rel="noopener">📄 ${esc(x.title||'Tài liệu')}</a>${ctl('files',x)}</div>`;
+function topicForm(x,back){REDRAW=null;const isNew=!x.id;
+ app.innerHTML=head(isNew?'➕ Thêm chuyên đề':'✏️ Sửa chuyên đề',1)+`<label class="lb">Tên chuyên đề</label><input id="tp_n" maxlength="80" placeholder="Ví dụ: Sự điện li, axit – bazơ" value="${esc(x.name||'')}"><label class="lb">Phần</label><select id="tp_g"><option value="vc"${x.grp!=='hc'?' selected':''}>Vô cơ</option><option value="hc"${x.grp==='hc'?' selected':''}>Hữu cơ</option></select><label class="lb">Lớp</label><select id="tp_l">${[10,11,12].map(l=>`<option value="${l}"${(x.grade||11)===l?' selected':''}>Lớp ${l}</option>`).join('')}</select><label class="lb">📎 Đính kèm tài liệu (không bắt buộc)</label><textarea id="at_l" rows="3" placeholder="Mỗi dòng một tài liệu, viết: Tên | https://link-google-drive"></textarea><p class="sub">Tải file lên Google Drive, chọn Chia sẻ, đặt Bất kỳ ai có đường liên kết, rồi dán link vào đây.</p><div id="msg" class="sub" style="color:var(--c)"></div><div class="list" style="margin-top:12px"><button class="btn" id="sp">🚀 Lưu và đăng</button><button class="btn g" id="sd">💾 Lưu nháp (học sinh chưa thấy)</button><button class="btn g" id="cn">Huỷ</button></div>`;
+ const fin=()=>(back||home)();$('#hm').onclick=fin;$('#cn').onclick=fin;
+ const save=async pub=>{const n=$('#tp_n').value.trim();if(!n){$('#msg').textContent='⚠️ Bạn nhập tên chuyên đề nhé.';return}
+  $('#sp').disabled=$('#sd').disabled=true;
+  try{const id=x.id||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,4));await DB.doc('topics/'+id).set({name:n,grp:$('#tp_g').value,grade:+$('#tp_l').value,draft:!pub,ts:x.ts||Date.now()});x.id=id;await attachSave('topic',id,pub,$('#msg'));fin()}catch(e){$('#msg').textContent='⚠️ '+(e.message||'Không lưu được');$('#sp').disabled=$('#sd').disabled=false}};
+ $('#sp').onclick=()=>save(true);$('#sd').onclick=()=>save(false);scrollTo(0,0)}
+function examForm(x,back){REDRAW=null;const isNew=!x.id;
+ app.innerHTML=head(isNew?'➕ Thêm đề thi':'✏️ Sửa đề thi',1)+`<label class="lb">Tên đề thi</label><input id="ex_n" maxlength="100" placeholder="Ví dụ: Đề thi thử HSA số 1" value="${esc(x.title||'')}"><label class="lb">Thời gian làm bài (phút, để trống nếu không giới hạn)</label><input id="ex_m" inputmode="numeric" placeholder="Ví dụ: 45" value="${x.minutes||''}"><label class="lb">📎 Đính kèm tài liệu (không bắt buộc)</label><textarea id="at_l" rows="3" placeholder="Mỗi dòng một tài liệu, viết: Tên | https://link-google-drive"></textarea><p class="sub">Tải file lên Google Drive, chọn Chia sẻ, đặt Bất kỳ ai có đường liên kết, rồi dán link vào đây.</p><div id="msg" class="sub" style="color:var(--c)"></div><div class="list" style="margin-top:12px"><button class="btn" id="sp">🚀 Lưu và đăng</button><button class="btn g" id="sd">💾 Lưu nháp (học sinh chưa thấy)</button><button class="btn g" id="cn">Huỷ</button></div><p class="sub">Sau khi lưu, mở đề để thêm câu hỏi.</p>`;
+ const fin=()=>(back||home)();$('#hm').onclick=fin;$('#cn').onclick=fin;
+ const save=async pub=>{const n=$('#ex_n').value.trim();if(!n){$('#msg').textContent='⚠️ Bạn nhập tên đề thi nhé.';return}
+  const m=parseInt($('#ex_m').value,10);$('#sp').disabled=$('#sd').disabled=true;
+  try{const id=x.id||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2,4));await DB.doc('exams/'+id).set({title:n,minutes:(m>0&&m<=600)?m:0,draft:!pub,ts:x.ts||Date.now()});x.id=id;await attachSave('exam',id,pub,$('#msg'));fin()}catch(e){$('#msg').textContent='⚠️ '+(e.message||'Không lưu được');$('#sp').disabled=$('#sd').disabled=false}};
+ $('#sp').onclick=()=>save(true);$('#sd').onclick=()=>save(false);scrollTo(0,0)}
+function examView(id){mount(()=>{
+ const e=vis(CU.exams||[]).find(x=>x.id===id);if(!e){home();return}
+ const L=vis(allQ()).filter(q=>q.exam===id).sort((a,b)=>(a.ts||0)-(b.ts||0)),F=vis(CU.files).filter(x=>x.exam===id);
+ app.innerHTML=head('📝 Đề thi',1)+`<h2 style="margin:2px 0 4px">${esc(e.title)}</h2>${IS_ED?ctl('exams',e):''}<p class="sub">${L.length} câu${e.minutes?' · '+e.minutes+' phút':''} · làm theo thứ tự trong đề</p>`
+ +(L.length?`<button class="btn" id="go" style="width:100%">▶️ Vào thi</button>`:'<p class="sub">Đề này chưa có câu hỏi.</p>')+(F.length?`<h3 class="h">📎 Tài liệu</h3>`+F.map(fileCard).join(''):'')
+ +(IS_ED?`<h3 class="h">Câu hỏi của đề</h3>`+CU.questions.filter(x=>x.exam===id).sort((a,b)=>(a.ts||0)-(b.ts||0)).map(x=>`<div class="card"><b>${chem(x.q).slice(0,160)}</b>${ctl('questions',x)}</div>`).join('')+`<button class="btn g" id="aq" style="width:100%;margin-top:8px">➕ Thêm câu hỏi</button><button class="btn g" id="af" style="width:100%;margin-top:8px">📎 Thêm tài liệu</button>`:'');
+ $('#hm').onclick=home;if(L.length)$('#go').onclick=()=>run(L,e.title,()=>examView(id),{ordered:true,minutes:e.minutes});
+ wireCtl(()=>examView(id));if(IS_ED){$('#aq').onclick=()=>form('questions',{exam:id},()=>examView(id));$('#af').onclick=()=>form('files',{exam:id},()=>examView(id))}scrollTo(0,0)})}
+function home(){mount(()=>{
+ const nd=IS_ED?[...CU.lessons,...CU.questions,...CU.files,...CU.topics,...CU.exams].filter(x=>x.draft).length:0;
+ app.innerHTML=`<div class="hero">${TILES.map(t=>`<div class="t" style="left:${t[2]}%;top:${t[3]}px;animation-delay:${t[4]}s">${t[0]}<small>${t[1]}</small></div>`).join('')}<div class="tx"><span class="chip">HSA · TƯ DUY KHOA HỌC</span><h1>Hoá học<br>ôn thi HSA</h1><p>Hiểu bản chất, làm bài nhanh ⚗️</p></div></div>
+ ${greetCard()}
+ ${IS_ED?`<div class="card" style="border-color:var(--c)"><b>✏️ Chế độ biên soạn (chỉ người dạy thấy)</b><div class="sub" style="margin:4px 0 0">Dùng nút ➕ để thêm chuyên đề và đề thi. Vào từng chuyên đề để thêm lý thuyết, hình, câu hỏi, tài liệu. Mục để <b>Nháp</b> học sinh chưa thấy.${nd?` Đang có <b>${nd}</b> mục nháp.`:''}</div></div>`:''}
+ <h3 class="h">Lộ trình chuyên đề</h3>
+ ${roadHTML()}${examBox()}`;
+ wireRoad();wireGreet();scrollTo(0,0)})}
+const EL="H Hiđro 1.008|He Heli 4.003|Li Liti 6.94|Be Beri 9.012|B Bo 10.81|C Cacbon 12.011|N Nitơ 14.007|O Oxi 15.999|F Flo 18.998|Ne Neon 20.18|Na Natri 22.99|Mg Magie 24.305|Al Nhôm 26.982|Si Silic 28.085|P Photpho 30.974|S Lưu_huỳnh 32.06|Cl Clo 35.45|Ar Agon 39.948|K Kali 39.098|Ca Canxi 40.078|Sc Scanđi 44.956|Ti Titan 47.867|V Vanađi 50.942|Cr Crom 51.996|Mn Mangan 54.938|Fe Sắt 55.845|Co Coban 58.933|Ni Niken 58.693|Cu Đồng 63.546|Zn Kẽm 65.38|Ga Gali 69.723|Ge Gemani 72.63|As Asen 74.922|Se Selen 78.971|Br Brom 79.904|Kr Kripton 83.798|Rb Rubiđi 85.468|Sr Stronti 87.62|Y Ytri -|Zr Zirconi -|Nb Niobi -|Mo Molipđen -|Tc Tecneti -|Ru Rutheni -|Rh Rodi -|Pd Palađi -|Ag Bạc 107.87|Cd Cadimi -|In Indi -|Sn Thiếc 118.71|Sb Antimon -|Te Telu -|I Iot 126.90|Xe Xenon -|Cs Xesi 132.91|Ba Bari 137.33|La Lantan -|Ce Xeri -|Pr Prazeođim -|Nd Neođim -|Pm Prometi -|Sm Samari -|Eu Europi -|Gd Gađolini -|Tb Tecbi -|Dy Đisprozi -|Ho Honmi -|Er Erbi -|Tm Tuli -|Yb Ytecbi -|Lu Lutexi -|Hf Hafni -|Ta Tantan -|W Vonfram -|Re Reni -|Os Osimi -|Ir Iriđi -|Pt Platin -|Au Vàng 196.97|Hg Thuỷ_ngân 200.59|Tl Tali -|Pb Chì 207.2|Bi Bitmut -|Po Poloni -|At Atatin -|Rn Radon -|Fr Franxi -|Ra Rađi -|Ac Actini -|Th Thori -|Pa Protactini -|U Urani 238.03|Np Neptuni -|Pu Plutoni -|Am Amerixi -|Cm Curi -|Bk Beckeli -|Cf Califoni -|Es Einsteini -|Fm Fermi -|Md Menđelevi -|No Nobeli -|Lr Lorenxi -|Rf Rutherfordi -|Db Dubni -|Sg Seaborgi -|Bh Bohri -|Hs Hassi -|Mt Meitneri -|Ds Darmstadti -|Rg Roentgeni -|Cn Copernixi -|Nh Nihoni -|Fl Flerovi -|Mc Moscovi -|Lv Livermori -|Ts Tennessin -|Og Oganesson -".split('|').map((x,i)=>{const p=x.split(' ');return{z:i+1,s:p[0],n:p[1].replace('_',' '),m:p[2]==='-'?'':p[2]}});
+const PCAT={ak:['Kim loại kiềm','#f87171'],kt:['Kim loại kiềm thổ','#fb923c'],ch:['Kim loại chuyển tiếp','#facc15'],kk:['Kim loại khác','#a3e635'],am:['Á kim','#2dd4bf'],pk:['Phi kim','#38bdf8'],hl:['Halogen','#818cf8'],kh:['Khí hiếm','#e879f9'],lt:['Lantan, Actini','#94a3b8']};
+function elPos(z){
+ if(z===1)return[1,1];if(z===2)return[1,18];
+ if(z<=4)return[2,z-2+0];if(z<=10)return[2,z+8];
+ if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+ if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+ if(z<=56)return[6,z-54];if(z<=71)return[8,z-57+3];if(z<=86)return[6,z-72+4];
+ if(z<=88)return[7,z-86];if(z<=103)return[9,z-89+3];return[7,z-104+4]}
+function elCat(z){
+ if([3,11,19,37,55,87].includes(z))return'ak';if([4,12,20,38,56,88].includes(z))return'kt';
+ if((z>=57&&z<=71)||(z>=89&&z<=103))return'lt';
+ if([9,17,35,53,85,117].includes(z))return'hl';if([2,10,18,36,54,86,118].includes(z))return'kh';
+ if([5,14,32,33,51,52].includes(z))return'am';if([1,6,7,8,15,16,34].includes(z))return'pk';
+ if([13,31,49,50,81,82,83,84,113,114,115,116].includes(z))return'kk';return'ch'}
+const ORB=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
+const OVR={24:{'3,2':5,'4,0':1},29:{'3,2':10,'4,0':1},41:{'4,2':4,'5,0':1},42:{'4,2':5,'5,0':1},44:{'4,2':7,'5,0':1},45:{'4,2':8,'5,0':1},46:{'4,2':10,'5,0':0},47:{'4,2':10,'5,0':1},57:{'4,3':0,'5,2':1},58:{'4,3':1,'5,2':1},64:{'4,3':7,'5,2':1},78:{'5,2':9,'6,0':1},79:{'5,2':10,'6,0':1},89:{'5,3':0,'6,2':1},90:{'5,3':0,'6,2':2},91:{'5,3':2,'6,2':1},92:{'5,3':3,'6,2':1},93:{'5,3':4,'6,2':1},96:{'5,3':7,'6,2':1}};
+function elCfg(z){
+ const cap=l=>2*(2*l+1);let left=z;const c={};
+ for(const [n,l] of ORB){const k=n+','+l,t=Math.min(cap(l),left);c[k]=t;left-=t;if(left<=0)break}
+ const o=OVR[z];if(o)Object.assign(c,o);
+ const NG=[[86,'Rn'],[54,'Xe'],[36,'Kr'],[18,'Ar'],[10,'Ne'],[2,'He']];
+ const L='spdf';let core=NG.find(g=>g[0]<z);
+ let keys=Object.keys(c).filter(k=>c[k]>0).sort((a,b)=>{const[x,xl]=a.split(',').map(Number),[y,yl]=b.split(',').map(Number);return x-y||xl-yl});
+ let skip=0;if(core){const cc=elCfgRaw(core[0]);keys=keys.filter(k=>!(cc[k]&&c[k]===cc[k]));}
+ const str=ks=>ks.map(k=>{const[n,l]=k.split(',');return n+L[l]+'<sup>'+c[k]+'</sup>'}).join(' ');
+ const outer=Math.max(...Object.keys(c).filter(k=>c[k]>0).map(k=>+k.split(',')[0]));
+ const eo=Object.keys(c).filter(k=>+k.split(',')[0]===outer).reduce((a,k)=>a+c[k],0);
+ return{s:(core?'['+core[1]+'] ':'')+str(keys),outer:eo}}
+function elCfgRaw(z){const c={};let left=z;for(const [n,l] of ORB){const k=n+','+l,t=Math.min(2*(2*l+1),left);c[k]=t;left-=t;if(left<=0)break}return c}
+function ptHTML(){
+ let cells='',lab='';
+ for(const e of EL){const [r,c]=elPos(e.z);cells+=`<button class="pe" data-z="${e.z}" style="grid-row:${r};grid-column:${c};--pc:${PCAT[elCat(e.z)][1]}"><i>${e.z}</i><b>${e.s}</b></button>`}
+ cells+=`<span class="pl" style="grid-row:6;grid-column:3">57–71</span><span class="pl" style="grid-row:7;grid-column:3">89–103</span>`;
+ const hd=[...Array(18)].map((_,i)=>`<span class="pg" style="grid-row:0;grid-column:${i+1}">${i+1}</span>`).join('');
+ return `<div class="card" id="ptc"><b style="color:var(--a)">🧬 Bảng tuần hoàn (bấm vào ô để xem)</b><div class="pdet" id="pdet"><span class="sub">Bấm một nguyên tố để xem số hiệu, cấu hình e, chu kì, nhóm.</span></div><div class="pscroll"><div class="pt">${cells}</div></div><div class="pleg">${Object.values(PCAT).map(v=>`<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join('')}</div><p class="sub" style="margin:6px 0 0">Kéo ngang để xem hết 18 cột. Khối lượng chỉ ghi cho các nguyên tố hay gặp.</p></div>`}
+function wirePT(){
+ const show=z=>{const e=EL[z-1],[r,c]=elPos(z),cf=elCfg(z),cat=PCAT[elCat(z)];
+  const per=r>=8?(r===8?6:7):r;
+  let grp;if(r>=8)grp='họ '+(r===8?'Lantan':'Actini')+' (nhóm IIIB)';else if(c<=2)grp=(c===1?'IA':'IIA');else if(c>=13)grp=['IIIA','IVA','VA','VIA','VIIA','VIIIA'][c-13];else grp=['IIIB','IVB','VB','VIB','VIIB','VIIIB','VIIIB','VIIIB','IB','IIB'][c-3];
+  if(z===1)grp='IA';if(z===2)grp='VIIIA';
+  $('#pdet').innerHTML=`<div class="pd"><div class="big" style="color:${cat[1]}">${e.s}</div><div><b>${e.n}</b> · Z = ${z}<div class="sub" style="margin:2px 0">${cat[0]}${e.m?' · M ≈ '+e.m.replace('.',','):''}</div></div></div><div class="sub" style="margin-top:6px">Cấu hình e: <b style="color:var(--t,#e8ecff)">${cf.s}</b><br>Chu kì ${per} · ${r>=8?'':'Nhóm '}${grp} · ${cf.outer} e lớp ngoài cùng</div>`;
+  app.querySelectorAll('.pe').forEach(b=>b.classList.toggle('on',+b.dataset.z===z))};
+ app.querySelectorAll('.pe').forEach(b=>b.onclick=()=>show(+b.dataset.z));show(11)}
+
+const hasContent=t=>t===1||!!LES[t]||vis(CU.lessons).some(x=>x.topic===t)||qTopic(t).length>0||vis(CU.files).some(x=>x.topic===t);
+function pick(kind){mount(()=>{
+ const T=kind==='th'?'📖 Lý thuyết':'✍️ Luyện quiz';
+ const row=t=>{const n=kind==='th'?vis(CU.lessons).filter(x=>x.topic===t.id).length:qTopic(t.id).length;return `<button class="row ready" data-t="${esc(t.id)}"><span class="n">${t.grade||''}</span><span><b>${esc(t.t)}</b><small>${kind==='th'?n+' mục':n+' câu'}${t.draft?' · Nháp':''}</small></span></button>`};
+ const sec=[10,11,12].map(gr=>{const L=topicsOf(PK,gr);return L.length?`<h3 class="h">Lớp ${gr}</h3><div class="list">${L.map(row).join('')}</div>`:''}).join('');
+ app.innerHTML=head(T,1)+`<div class="gt">${GROUPS.map(x=>`<button data-g="${x.k}" class="${x.k===PK?'on':''}">${x.t}</button>`).join('')}</div>`+(sec||'<p class="sub">Chưa có chuyên đề nào.</p>')+(IS_ED?`<button class="btn g" id="atp" style="width:100%;margin-top:12px">➕ Thêm chuyên đề</button>`:'');
+ $('#hm').onclick=home;app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{PK=b.dataset.g;pick(kind)});
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>kind==='th'?theory(b.dataset.t):quizTopic(b.dataset.t));
+ const a=$('#atp');if(a)a.onclick=()=>topicForm({grp:PK},()=>pick(kind));scrollTo(0,0)})}
+const ctl=(k,x)=>IS_ED?`<div class="ctl"><span class="chipx" style="${x.draft?'background:#fbbf2433;color:#fde68a':''}">${x.draft?'Nháp':'Đã đăng'}</span><button data-a="edit" data-k="${k}" data-id="${esc(x.rid||x.id)}">✏️ Sửa</button><button data-a="pub" data-k="${k}" data-id="${esc(x.rid||x.id)}">${x.draft?'🚀 Đăng':'🙈 Ẩn'}</button><button data-a="del" data-k="${k}" data-id="${esc(x.rid||x.id)}">🗑️ Xoá</button></div>`:'';
+function wireCtl(back){app.querySelectorAll('.ctl button').forEach(b=>b.onclick=async()=>{
+ const k=b.dataset.k,id=b.dataset.id,x=CU[k].find(y=>y.id===id);if(!x)return;
+ if(b.dataset.a==='edit')return k==='topics'?topicForm(x,back):k==='exams'?examForm(x,back):form(k,x,back);
+ if(b.dataset.a==='pub'){try{await DB.doc(k+'/'+id).update({draft:!x.draft})}catch(e){alert('Không lưu được: '+(e.message||e.code))}return}
+ if(b.dataset.a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=(k==='topics'||k==='exams')?'⚠️ Xoá cả nội dung bên trong, bấm lần nữa':'⚠️ Bấm lần nữa để xoá';return}try{if(k==='topics'){for(const c of ['lessons','questions','files'])for(const y of CU[c].filter(y=>y.topic===id))await DB.doc(c+'/'+y.id).delete()}if(k==='exams'){for(const y of CU.questions.filter(y=>y.exam===id))await DB.doc('questions/'+y.id).delete()}await DB.doc(k+'/'+id).delete()}catch(e){alert('Không xoá được')}}})}
+function theory(t){mount(()=>{
+ const top=TOPICS.find(x=>x.id===t);if(!top){home();return}
+ const L=vis(CU.lessons).filter(x=>x.topic===t).sort((a,b)=>(a.ts||0)-(b.ts||0)),F=vis(CU.files).filter(x=>x.topic===t);
+ app.innerHTML=head('📖 Lý thuyết rút gọn',1)+`<span class="chipx">${top.grp==='hc'?'Hữu cơ':'Vô cơ'} · Lớp ${top.grade}</span><h2 style="margin:2px 0 10px">${esc(top.t)}</h2>${IS_ED?ctl('topics',top):''}`
+ +(LES[t]?LES[t].map(b=>b[0]==='pt'?ptHTML():b[0]==='p'?`<div class="card"><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:`<div class="card"><div class="fig">${SVG[b[1]]}</div><div class="say"><ol>${b[2].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`).join(''):'')
+ +L.map(x=>`<div class="card">${x.title?`<b style="color:var(--a)">${chem(x.title)}</b>`:''}${imgTag(x.img)}${(x.bullets||[]).length?`<ul>${x.bullets.map(y=>`<li>${chem(y)}</li>`).join('')}</ul>`:''}${(x.steps||[]).length?`<div class="say"><ol>${x.steps.map(y=>`<li>${chem(y)}</li>`).join('')}</ol></div>`:''}${ctl('lessons',x)}</div>`).join('')
+ +(F.length?`<h3 class="h">📎 Tài liệu, bài tập</h3>`+F.map(x=>`<div class="card"><a class="fl" href="${esc(/^https:\/\//.test(x.url||'')?x.url:'#')}" target="_blank" rel="noopener">📄 ${esc(x.title||'Tài liệu')}</a>${ctl('files',x)}</div>`).join(''):'')
+ +(!L.length&&!F.length?`<p class="sub">Chuyên đề này chưa có nội dung.</p>`:'')
+ +(IS_ED?`<div class="list" style="margin-top:12px"><button class="btn" id="al">➕ Thêm lý thuyết / hình</button><button class="btn g" id="af">📎 Thêm tài liệu (PDF, ảnh)</button></div>`:'')
+ +`<button class="btn" id="go" style="width:100%;margin-top:12px">✍️ Làm quiz chuyên đề này</button>`;
+ $('#hm').onclick=()=>pick('th');$('#go').onclick=()=>quizTopic(t);wireCtl(()=>theory(t));if($('#pdet'))wirePT();
+ if(IS_ED){$('#al').onclick=()=>form('lessons',{topic:t},()=>theory(t));$('#af').onclick=()=>form('files',{topic:t},()=>theory(t))}
+ scrollTo(0,0)})}
+function quizTopic(t){mount(()=>{
+ const top=TOPICS.find(x=>x.id===t),L=qTopic(t);if(!top){home();return}
+ app.innerHTML=head('✍️ Quiz',1)+`<span class="chipx">${top.grp==='hc'?'Hữu cơ':'Vô cơ'} · Lớp ${top.grade}</span><h2 style="margin:2px 0 6px">${esc(top.t)}</h2><p class="sub">${L.length} câu</p>`
+ +(L.length?`<button class="btn" id="go" style="width:100%">▶️ Làm ${L.length} câu (xáo trộn)</button>`:'<p class="sub">Chưa có câu hỏi.</p>')
+ +(IS_ED?`<h3 class="h">Quản lý câu hỏi</h3>`+CU.questions.filter(x=>x.topic===t).map(x=>`<div class="card"><b>${chem(x.q).slice(0,160)}</b>${ctl('questions',x)}</div>`).join('')+`<button class="btn g" id="aq" style="width:100%;margin-top:8px">➕ Thêm câu hỏi</button>`:'');
+ $('#hm').onclick=()=>pick('qz');if(L.length)$('#go').onclick=()=>run(L,top.t,()=>quizTopic(t));wireCtl(()=>quizTopic(t));
+ if(IS_ED)$('#aq').onclick=()=>form('questions',{topic:t},()=>quizTopic(t));scrollTo(0,0)})}
+const fmt=ts=>{const d=new Date(ts||0);return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})};
+function qa(){REDRAW=null;REPLY='';
+ app.innerHTML=head('💬 Hỏi đáp chung',1)+`<p class="sub">Hỏi bài, trao đổi với các bạn. Người dạy sẽ trả lời ở đây (có huy hiệu 👩‍🏫).</p>`+(DB?`<div id="qalist"><p class="sub">Đang tải…</p></div><div class="card" id="comp"><div id="rp" class="sub" style="display:none"></div><textarea id="qin" rows="3" maxlength="1000" placeholder="Viết câu hỏi hoặc trao đổi…"></textarea><button class="btn" id="qsend" style="width:100%;margin-top:8px">Gửi</button><div id="qmsg" class="sub" style="color:var(--c)"></div></div>`:`<div class="card">Bạn cần đăng nhập để dùng Hỏi đáp.</div>`);
+ $('#hm').onclick=home;if(!DB)return;
+ REDRAW=drawQA;drawQA(true);
+ $('#qsend').onclick=async()=>{
+  const t=$('#qin').value.trim();if(!t)return;const m=$('#qmsg');m.textContent='Đang gửi…';$('#qsend').disabled=true;
+  try{const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+   await DB.doc((IS_ED&&REPLY?'ta/':IS_ED?'ta/':'qa/')+id).set({uid:MYID||'',text:t,ts:Date.now(),re:REPLY});
+   $('#qin').value='';m.textContent='';setReply('');drawQA(true)}
+  catch(e){m.textContent='Không gửi được, bạn thử lại nhé.'}
+  $('#qsend').disabled=false}}
+function setReply(id){REPLY=id;const r=$('#rp');if(!r)return;if(!id){r.style.display='none';return}const m=[...QA,...TA].find(x=>x.id===id);r.style.display='block';r.innerHTML='↩️ Đang trả lời: <b>'+esc((m?m.text:'').slice(0,60))+'</b> <button class="ctlb" id="rx">✕ Bỏ</button>';$('#rx').onclick=()=>setReply('');$('#qin').focus()}
+async function drawQA(toEnd){
+ const box=$('#qalist');if(!box)return;
+ const all=[...QA.map(x=>({...x,_c:'qa'})),...TA.map(x=>({...x,_c:'ta',tch:1}))].sort((a,b)=>(a.ts||0)-(b.ts||0));
+ const roots=all.filter(x=>!x.re),rep=id=>all.filter(x=>x.re===id);
+ const ids=[...new Set(all.map(x=>x.uid).filter(Boolean))];let ps={};
+ try{if(USER&&ids.length)ps=await USER.profiles(ids)}catch(e){}
+ const nm=x=>x.uid&&x.uid===MYID?'Bạn':((ps[x.uid]&&ps[x.uid].name)||(x.tch?'Người dạy':'Bạn học'));
+ const one=(x,sub)=>`<div class="msg${x.tch?' tch':''}${sub?' sub2':''}"><div class="mh"><b>${x.tch?'👩‍🏫 ':''}${esc(nm(x))}</b>${x.tch?'<span class="chipx" style="margin:0 6px">Người dạy</span>':''}<small>${fmt(x.ts)}</small></div><div class="mt">${chem(x.text).replace(/\n/g,'<br>')}</div><div class="mb">${sub?'':`<button class="ctlb" data-r="${x.id}">↩️ Trả lời</button>`}${(IS_ED||(MYID&&x.uid===MYID))?`<button class="ctlb" data-d="${x._c}/${x.id}">🗑️ Xoá</button>`:''}</div></div>`;
+ box.innerHTML=roots.length?roots.map(r=>`<div class="card thr">${one(r,0)}${rep(r.id).map(y=>one(y,1)).join('')}</div>`).join(''):'<p class="sub">Chưa có câu hỏi nào. Bạn hãy là người đầu tiên!</p>';
+ box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{setReply(b.dataset.r);$('#comp').scrollIntoView({block:'center'})});
+ box.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠️ Bấm lần nữa';return}try{await DB.doc(b.dataset.d).delete()}catch(e){}});
+ if(toEnd)window.scrollTo(0,document.body.scrollHeight)}
+/* ====== BIÊN SOẠN (chỉ chủ trang) ====== */
+async function shrink(file){
+ if(!/^image\//.test(file.type)||file.type==='image/svg+xml')return file;
+ const u=URL.createObjectURL(file);const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+ const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+ return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.72))}
+function form(k,x,back){REDRAW=null;
+ const isNew=!x.id,L=k==='lessons',Qn=k==='questions',topicSel=x.exam?'':(TOPICS.length?`<label class="lb">Chuyên đề</label><select id="f_t">${[['vc','Vô cơ'],['hc','Hữu cơ']].map(([gk,gn])=>`<optgroup label="${gn}">${TOPICS.filter(t=>t.grp===gk).map(t=>`<option value="${esc(t.id)}"${t.id===x.topic?' selected':''}>Lớp ${t.grade} · ${esc(t.t)}</option>`).join('')}</optgroup>`).join('')}</select>`:'<p class="sub" style="color:var(--c)">Chưa có chuyên đề. Hãy thêm chuyên đề trước.</p>');
+ let h=head(isNew?'➕ Thêm mới':'✏️ Sửa',1)+topicSel;
+ if(L)h+=`<label class="lb">Tiêu đề (không bắt buộc)</label><input id="f_ti" value="${esc(x.title||'')}"><label class="lb">Hình minh hoạ (ảnh chụp, không bắt buộc)</label>${x.img?`<div id="oldimg">${imgTag(x.img)}<button class="btn g" id="rmimg">Bỏ hình này</button></div>`:''}<input type="file" id="f_f" accept="image/*"><label class="lb">Ý chính (mỗi dòng một ý)</label><textarea id="f_b" rows="5">${esc((x.bullets||[]).join('\n'))}</textarea><label class="lb">Lời giảng từng bước (mỗi dòng một bước, không bắt buộc)</label><textarea id="f_s" rows="5">${esc((x.steps||[]).join('\n'))}</textarea><p class="sub">Gõ H2SO4 sẽ tự thành H₂SO₄. Ion viết Ca2+, H+, OH-. Dùng ^ cho số mũ: SO4^2-, 10^-14. Mũi tên: -> hoặc &lt;=&gt;.</p>`;
+ if(k==='files')h+=`<label class="lb">Tên tài liệu</label><input id="f_ti" value="${esc(x.title||'')}"><label class="lb">Đường dẫn (link) tài liệu</label><input id="f_u" inputmode="url" placeholder="https://drive.google.com/..." value="${esc(x.url||'')}"><p class="sub">Tải file lên Google Drive, chọn Chia sẻ, đặt "Bất kỳ ai có đường liên kết", rồi dán link vào đây.</p>`;
+ if(Qn)h+=`<label class="lb">Dạng câu hỏi</label><select id="f_ty"><option value="mc"${x.t!=='num'?' selected':''}>Trắc nghiệm 4 đáp án</option><option value="num"${x.t==='num'?' selected':''}>Điền đáp số</option></select><label class="lb">Đề bài</label><textarea id="f_q" rows="3">${esc(x.q||'')}</textarea><label class="lb">Hình trong đề (không bắt buộc)</label>${x.img?`<div id="oldimg">${imgTag(x.img)}<button class="btn g" id="rmimg">Bỏ hình này</button></div>`:''}<input type="file" id="f_f" accept="image/*">
+ <div id="mcbox"><label class="lb">Bốn đáp án (đánh dấu đáp án đúng)</label>${[0,1,2,3].map(i=>`<div class="orow"><input type="radio" name="ra" value="${i}"${(x.a??0)===i?' checked':''}><input id="f_o${i}" placeholder="${'ABCD'[i]}" value="${esc((x.o||[])[i]||'')}"></div>`).join('')}</div>
+ <div id="numbox"><label class="lb">Đáp số đúng</label><input id="f_v" inputmode="decimal" value="${x.v??''}"><label class="lb">Sai số cho phép</label><input id="f_tol" inputmode="decimal" value="${x.tol??0.05}"></div>
+ <label class="lb">Lời giải</label><textarea id="f_e" rows="3">${esc(x.e||'')}</textarea>`;
+ h+=`<div id="msg" class="sub" style="color:var(--c)"></div><div class="list" style="margin-top:12px"><button class="btn" id="sv">💾 Lưu (để ở Nháp)</button><button class="btn g" id="sp">🚀 Lưu và đăng cho học sinh</button><button class="btn g" id="cn">Huỷ</button></div>`;
+ app.innerHTML=h;scrollTo(0,0);
+ const tg=()=>{if(Qn){const m=$('#f_ty').value==='mc';$('#mcbox').style.display=m?'':'none';$('#numbox').style.display=m?'none':''}};if(Qn){$('#f_ty').onchange=tg;tg()}
+ let keepImg=x.img||'';if($('#rmimg'))$('#rmimg').onclick=()=>{keepImg='';$('#oldimg').remove()};
+ const fin=()=>{(back||home)()};$('#hm').onclick=fin;$('#cn').onclick=fin;
+ const save=async pub=>{
+  const msg=$('#msg');msg.textContent='Đang lưu…';$('#sv').disabled=$('#sp').disabled=true;
+  try{
+   const o={draft:!pub,ts:x.ts||Date.now()};if(x.exam)o.exam=x.exam;else{const ft=$('#f_t');if(!ft||!ft.value)throw new Error('Chưa có chuyên đề để gắn vào.');o.topic=ft.value}
+   let up=null;const f=$('#f_f')&&$('#f_f').files[0];
+   if(f){const blob=await shrink(f);const r=await ASSETS.upload(blob);up=r.id}
+   if(L){o.title=$('#f_ti').value.trim();o.bullets=$('#f_b').value.split('\n').map(s=>s.trim()).filter(Boolean);o.steps=$('#f_s').value.split('\n').map(s=>s.trim()).filter(Boolean);o.img=up||keepImg;
+    if(!o.title&&!o.bullets.length&&!o.steps.length&&!o.img)throw new Error('Cần ít nhất một nội dung.')}
+   if(k==='files'){o.title=$('#f_ti').value.trim();o.url=$('#f_u').value.trim();if(!/^https:\/\//.test(o.url))throw new Error('Link cần bắt đầu bằng https://')}
+   if(Qn){o.t=$('#f_ty').value;o.q=$('#f_q').value.trim();o.e=$('#f_e').value.trim();o.img=up||keepImg;if(!o.q)throw new Error('Chưa có đề bài.');
+    if(o.t==='mc'){o.o=[0,1,2,3].map(i=>$('#f_o'+i).value.trim());if(o.o.some(s=>!s))throw new Error('Cần đủ 4 đáp án.');o.a=+document.querySelector('input[name=ra]:checked').value}
+    else{const v=parseFloat($('#f_v').value.replace(',','.')),tl=parseFloat($('#f_tol').value.replace(',','.'));if(isNaN(v))throw new Error('Chưa có đáp số.');o.v=v;o.tol=isNaN(tl)?0.05:tl}}
+   const id=x.id||('i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+   await DB.doc(k+'/'+id).set(o);fin()
+  }catch(e){msg.textContent='⚠️ '+(e.message||e.code||'Không lưu được');$('#sv').disabled=$('#sp').disabled=false}};
+ $('#sv').onclick=()=>save(false);$('#sp').onclick=()=>save(true);
+}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let S;
+function run(list,title,back,opt){REDRAW=null;if(S&&S.tm)clearInterval(S.tm);S={list:(opt&&opt.ordered)?list:shuf(list),i:0,ok:0,miss:[],title,back:back||home,done:false,opt};
+ if(opt&&opt.minutes>0){S.end=Date.now()+opt.minutes*60000;S.tm=setInterval(()=>{const el=document.getElementById('tmr');if(!el||S.finished){clearInterval(S.tm);return}const r=Math.max(0,S.end-Date.now());el.textContent='⏱ '+String(Math.floor(r/60000)).padStart(2,'0')+':'+String(Math.floor(r/1000)%60).padStart(2,'0');if(r<=0){clearInterval(S.tm);S.done=false;result()}},500)}
+ show()}
+function show(){
+ const q=S.list[S.i];
+ app.innerHTML=head(`${S.i+1}/${S.list.length} · ✅ ${S.ok}`+(S.end?' · <span id="tmr">⏱</span>':''),1)+`<div class="bar"><i style="width:${S.i/S.list.length*100}%"></i></div><span class="chipx">${q.t==='mc'?'Trắc nghiệm':'Điền đáp số'}</span>${imgTag(q.img)}<p class="q">${q.q}</p>`+(q.t==='mc'?q.o.map((o,i)=>`<button class="o" data-k="${i}"><b>${'ABCD'[i]}.</b>${o}</button>`).join(''):`<div class="num"><input id="in" inputmode="decimal" autocomplete="off" placeholder="Gõ đáp số"><button class="btn" id="sb">Trả lời</button></div><button class="btn g" id="sk" style="margin-top:10px">Chịu, xem lời giải</button>`)+`<div id="fb"></div>`;
+ $('#hm').onclick=S.back;
+ if(q.t==='mc')app.querySelectorAll('.o').forEach(b=>b.onclick=()=>ans(+b.dataset.k));
+ else{const go=()=>{const v=parseFloat(($('#in').value||'').replace(',','.'));if(isNaN(v)){$('#in').focus();return}ans(v)};$('#sb').onclick=go;$('#in').onkeydown=e=>{if(e.key==='Enter')go()};$('#sk').onclick=()=>ans(null)}
+ scrollTo(0,0)
+}
+function ans(v){
+ if(S.done)return;S.done=true;const q=S.list[S.i];let ok;
+ if(q.t==='mc'){ok=v===q.a;app.querySelectorAll('.o').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('ok');else if(i===v)b.classList.add('no')})}
+ else{ok=v!==null&&Math.abs(v-q.v)<=q.tol;const inp=$('#in');inp.disabled=true;$('#sb').disabled=true;$('#sk').disabled=true;inp.style.borderColor=ok?'var(--ok)':'var(--no)'}
+ markStudy();if(ok){S.ok++;if(window.GUS)GUS.cheer()}else{S.miss.push(q.id);if(window.GUS)GUS.oops()}
+ const last=S.i===S.list.length-1;
+ $('#fb').innerHTML=`<div class="exp"><b class="t" style="color:${ok?'var(--ok)':'var(--no)'}">${ok?'✅ Chính xác!':(v===null?'💡 Lời giải':'❌ Chưa đúng'+(q.t==='num'?'. Đáp số: '+String(q.v).replace('.',','):''))}</b>${q.e}</div><button class="btn" id="nx" style="width:100%;margin-top:12px">${last?'Xem kết quả':'Câu tiếp ➜'}</button>`;
+ $('#nx').onclick=()=>{S.done=false;if(last)result();else{S.i++;show()}};$('#nx').scrollIntoView({block:'center'});
+}
+function result(){
+ S.finished=true;clearInterval(S.tm);const n=S.list.length,p=S.ok/n;
+ const best=store.get('best',{});best[S.title]=Math.max(best[S.title]||0,S.ok);store.set('best',best);
+ app.innerHTML=head('Kết quả',1)+`<div class="big">${p===1?'🏆':p>=.6?'🎉':'💪'}</div><h2 style="text-align:center;margin:0">${S.ok}/${n} câu đúng</h2><p class="sub" style="text-align:center">${p===1?'Tuyệt đối! Bạn nắm chắc chuyên đề này.':p>=.6?'Khá tốt. Xem lại các câu sai là chắc hơn.':'Đọc lại lý thuyết rút gọn rồi làm lại nhé.'}</p>`+(S.miss.length?`<h3 class="h">Các câu cần xem lại</h3>${S.miss.map(id=>{const q=qOf(id);return `<div class="card"><b>${q.q}</b><div class="sub" style="margin:6px 0 0">${q.e}</div></div>`}).join('')}`:'')+`<div class="list" style="margin-top:12px"><button class="btn" id="re">🔁 Làm lại</button>${S.miss.length?'<button class="btn g" id="rm">Chỉ làm lại câu sai</button>':''}<button class="btn g" id="th2">📖 Về lý thuyết</button></div>`;
+ $('#hm').onclick=S.back;$('#re').onclick=()=>run(S.list,S.title,S.back,S.opt);if(S.miss.length)$('#rm').onclick=()=>run(S.miss.map(qOf),S.title,S.back);$('#th2').onclick=()=>pick('th');
+}
+
+/* ====== CHUỖI HỌC, LỜI CHÀO ====== */
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let STK={last:'',count:0,best:0,days:[]},PNAME='',MY_NAME='',MASCOT_ON=true;
+const skey=()=>'streak-'+(MYID||'x');
+function curStreak(){const t=dkey(new Date()),y=dkey(addDays(new Date(),-1));return STK.last===t||STK.last===y?STK.count:0}
+function syncStreak(){try{if(DB&&MYID)DB.doc('data/users/'+MYID+'/streak').set(STK).catch(()=>{})}catch(e){}}
+function markStudy(){
+ const t=dkey(new Date());if(STK.last===t)return;
+ const y=dkey(addDays(new Date(),-1));STK.count=STK.last===y?STK.count+1:1;STK.last=t;STK.best=Math.max(STK.best||0,STK.count);
+ STK.days=[...new Set([...(STK.days||[]),t])].slice(-60);store.set(skey(),STK);syncStreak();
+ if(window.GUS)GUS.say('🔥 Chuỗi '+STK.count+' ngày rồi nè!',2600)}
+const dispName=()=>MY_NAME||PNAME||'bạn';
+function greetMsg(){
+ const n=curStreak(),t=dkey(new Date()),done=STK.last===t,h=new Date().getHours();
+ if(!n)return STK.best?'Chuỗi cũ đã đứt rồi, nhưng bắt đầu lại hôm nay là được. Làm 1 câu nào!':'Làm 1 câu hôm nay để bắt đầu chuỗi học đầu tiên nhé!';
+ if(!done)return `Chuỗi ${n} ngày đang chờ bạn. Làm 1 câu để giữ lửa 🔥`;
+ if(n>=30)return `${n} ngày liên tục! Bạn đúng là một cỗ máy luyện thi.`;
+ if(n>=14)return `${n} ngày liền, kỷ luật tuyệt vời! Cố gắng lên nhé.`;
+ if(n>=7)return `Tròn tuần rồi, ${n} ngày liên tiếp. Giữ nhịp này nha!`;
+ if(n>=3)return `${n} ngày liên tiếp, đang vào guồng rồi đó!`;
+ return h>=20?'Hôm nay xong rồi, nghỉ ngơi sớm để mai học tiếp nhé.':'Một ngày học xong. Mai quay lại để nối chuỗi nhé!'}
+function greetCard(){
+ const now=new Date(),h=now.getHours(),hi=h<11?'Chào buổi sáng':h<18?'Xin chào':'Chào buổi tối',n=curStreak(),t=dkey(now),days=new Set(STK.days||[]);
+ const wk=[...Array(7)].map((_,i)=>addDays(now,i-6)).map(d=>{const k=dkey(d),on=days.has(k);return `<div><i class="${on?'on':''} ${k===t?'td':''}">${on?'🔥':''}</i>${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}</div>`}).join('');
+ return `<div class="card"><div class="gr"><div class="fire">${n?'🔥':'💤'}<b>${n}</b></div><div style="flex:1"><h3>${hi}, ${esc(dispName())}! 👋</h3><p>${greetMsg()}</p></div></div><div class="wk">${wk}</div>
+ <div style="margin-top:10px;font-size:.8rem;color:var(--mut)">Chuỗi dài nhất: <b style="color:var(--c)">${STK.best||0}</b> ngày <button class="link" id="chn">✏️ Đổi tên</button> <button class="link" id="lo">🚪 Đăng xuất</button> <button class="link" id="thm">${THEME.get()==='light'?'🌙 Nền tối':'☀️ Nền sáng'}</button> <button class="link" id="mtog">🎈 Bóng Bóng: ${MASCOT_ON?'bật':'tắt'}</button></div><div id="nmbox"></div></div>`}
+function wireGreet(){
+ const c=$('#chn');if(c)c.onclick=()=>{const b=$('#nmbox');b.innerHTML=`<div class="nm"><input id="nmi" maxlength="30" placeholder="Bạn muốn được gọi là gì?" value="${esc(MY_NAME)}"><button class="btn" id="nms">Lưu</button></div>`;$('#nms').onclick=()=>{MY_NAME=$('#nmi').value.trim().slice(0,30);store.set('name-'+(MYID||'x'),MY_NAME);home()}};
+ const lo=$('#lo');if(lo)lo.onclick=async()=>{try{await FBAUTH.out()}catch(e){}location.reload()};const th=$('#thm');if(th)th.onclick=()=>{THEME.set(THEME.get()==='light'?'dark':'light');THEME.apply();home()};const m=$('#mtog');if(m)m.onclick=()=>{MASCOT_ON=!MASCOT_ON;store.set('mascot',MASCOT_ON);if(MASCOT_ON)startGus();else stopGus();home()}}
+
+/* ====== LINH VẬT BÓNG BÓNG: khối thạch mềm (nhân vật gốc) ====== */
+const GUS_SAY=["Á! Nhột quá nè!", "Ấn nhẹ thôi, mình mềm lắm đó 🫧", "Bạn làm được 1 câu hôm nay chưa?", "pH = 7 là trung tính nha!", "Mình mềm như thạch rau câu vậy 🍮", "Ép mình vào góc đi, mình không giận đâu!", "Giữ chuỗi học nha, đừng để đứt 🔥", "Nước là H₂O: 2 hiđro, 1 oxi!", "Axit mạnh phân li hoàn toàn nhé.", "HCl, HNO₃, H₂SO₄ đều là axit mạnh đó.", "NaOH, KOH, Ba(OH)₂ là bazơ mạnh.", "pH = −lg[H⁺], nhớ dấu trừ nha!", "pH + pOH = 14 ở 25 °C.", "Pha loãng axit 10 lần, pH tăng 1 đơn vị.", "Muối NaCl có môi trường trung tính.", "CH₃COONa làm pH lớn hơn 7 đó.", "NH₄Cl cho môi trường axit nè.", "Kết tủa, khí, chất điện li yếu: ba dấu hiệu của phản ứng trao đổi ion.", "BaSO₄ là kết tủa trắng, không tan trong axit.", "AgCl là kết tủa trắng, sẫm màu dưới ánh sáng.", "Cu(OH)₂ có màu xanh lam.", "Fe(OH)₃ là kết tủa nâu đỏ.", "Fe(OH)₂ trắng xanh, để ngoài không khí hoá nâu đỏ.", "Khí NH₃ làm quỳ tím ẩm hoá xanh.", "CO₂ làm đục nước vôi trong.", "Đồng vị: cùng số proton, khác số nơtron.", "Z = số proton = số electron của nguyên tử trung hoà.", "A = Z + N, đừng nhầm nhé!", "Cr là [Ar]3d⁵4s¹, cấu hình bất thường đó!", "Cu là [Ar]3d¹⁰4s¹, cũng bất thường nha.", "Trong chu kì, từ trái sang phải độ âm điện tăng.", "Flo có độ âm điện lớn nhất bảng tuần hoàn.", "Trong nhóm A, đi xuống thì tính kim loại tăng.", "Số thứ tự chu kì bằng số lớp electron.", "Số thứ tự nhóm A bằng số electron lớp ngoài cùng.", "Liên kết ion: kim loại điển hình với phi kim điển hình.", "N₂ có liên kết ba: 1 σ và 2 π.", "Nước sôi cao nhờ liên kết hiđro đó.", "NH₄⁺ có 1 liên kết cho – nhận.", "Kim cương và than chì đều là cacbon!", "Oxi hoá là nhường electron, khử là nhận electron.", "Chất khử nhường e, số oxi hoá tăng.", "Fe³⁺ màu vàng nâu, Fe²⁺ màu lục nhạt.", "Xesi và franxi là kim loại mạnh nhất bảng tuần hoàn.", "Thuỷ ngân là kim loại lỏng ở điều kiện thường.", "Natri phải ngâm trong dầu hoả nha.", "Nhôm bền nhờ lớp oxit mỏng bảo vệ.", "Al(OH)₃ là hiđroxit lưỡng tính.", "Gang chứa 2–5% cacbon, thép chứa dưới 2%.", "Este thường có mùi thơm hoa quả.", "Xà phòng hoá este cho muối của axit béo.", "Glucozơ có phản ứng tráng bạc.", "Saccarozơ không tráng bạc đâu nha.", "Tinh bột gặp iot hoá xanh tím.", "Amin có tính bazơ nhờ cặp e tự do trên N.", "Protein có phản ứng màu biure với Cu(OH)₂.", "Anilin cho kết tủa trắng với nước brom.", "Glyxin là amino axit đơn giản nhất.", "PE, PVC, PS điều chế bằng trùng hợp.", "Nilon-6,6 điều chế bằng trùng ngưng.", "Ankan chỉ có liên kết đơn C–C và C–H.", "Anken có 1 liên kết đôi, làm mất màu nước brom.", "Ankin có liên kết ba, C₂H₂ là axetilen.", "Benzen không làm mất màu nước brom đâu.", "Ancol etylic C₂H₅OH chính là cồn.", "Phenol có tính axit yếu, yếu hơn H₂CO₃.", "Anđehit cho phản ứng tráng bạc nè.", "Axit axetic là thành phần của giấm ăn.", "Hiệu suất = thực tế / lí thuyết × 100%.", "Bảo toàn khối lượng cứu bạn nhiều bài lắm!", "Bảo toàn electron hay dùng cho bài kim loại + axit.", "Đọc kĩ đề, gạch chân dữ kiện nha ✏️", "Đổi mL ra lít trước khi tính nồng độ nhé.", "H = 1, C = 12, N = 14, O = 16 nhớ chưa?", "Na = 23, Mg = 24, Al = 27, Fe = 56, Cu = 64, Zn = 65.", "Sai không sao, xem lời giải là hiểu liền!", "Học hiểu bản chất, đề hỏi khác vẫn làm được.", "Mỗi ngày một ít, chuỗi học sẽ dài ra 🔥", "Cố lên, bạn giỏi hơn bạn nghĩ nhiều!", "Nghỉ mắt một chút rồi học tiếp nha 👀", "Uống nước đi, H₂O tốt cho não đó 💧", "Mình là khối thạch, không phải bong bóng xà phòng!", "Bóp mình đi, mình dẻo lắm!", "Ép vào góc nè, thoải mái luôn 😆", "Ui, mình bẹp dí rồi!", "Thả ra là mình phồng lại ngay!", "Mình mềm lắm, đừng sợ làm đau mình.", "Heli là khí hiếm nhẹ thứ hai sau hiđro.", "Khí hiếm có lớp ngoài cùng bền vững.", "Quy tắc bát tử: 8 electron lớp ngoài cùng.", "Halogen gồm F, Cl, Br, I, At.", "Cl₂ là chất oxi hoá mạnh, dùng khử trùng nước.", "Pha loãng axit: rót axit vào nước, đừng làm ngược lại!", "Kim loại dẫn điện nhờ electron tự do.", "Đá khô là CO₂ rắn, thăng hoa luôn.", "Phản ứng thuận nghịch dùng dấu ⇌ nha.", "Cân bằng chuyển dịch theo nguyên lí Lơ Sa-tơ-li-ê.", "1 mol có 6,022·10²³ hạt.", "Ở đktc, 1 mol khí chiếm 22,4 lít.", "Hôm nay bạn đã tiến bộ hơn hôm qua rồi 🌟"];
+const GUS_TEASE=["Hí hí, bắt quả tang bạn đang chọc mình nha!", "Cù lét mình hả? Nhột quá ha ha!", "Mình hứa không bể đâu, nhưng đừng thử quá nha 😜", "Nè nè, làm bài đi chứ chọc mình hoài!", "Bạn rảnh vậy luôn hả? Đi làm 1 câu quiz đi 😏", "Mình là thạch vị bạc hà, đừng ăn mình nha!", "Mình thề mình không phải kẹo dẻo!", "Bạn nghe tiếng bụp bụp không? Hihi", "Ép mình dẹp lép như bánh tráng rồi nè 🫓", "Thử bóp bên trái xem, bên đó mình nhột hơn!", "Hôm nay mình ăn toàn H₂O, no luôn!", "Ai bảo Hoá khó? Có mình đây rồi!", "Mình tên Bóng Bóng, họ Thạch, tên đệm Mềm.", "Đố bạn: D₂O là gì? Nước nặng đó, còn mình nhẹ tênh!", "Nghe nói bóp mình 10 lần là được điểm 10 Hoá 😆", "Đừng cù nữa, mình cười đau bụng rồi!", "Mình nín thở 3 giây nha… phù, xong!", "Mình không có xương nên không gãy được đâu!", "Mình đang giảm cân: 0 calo, 100% vui.", "Làm đúng 1 câu rồi cho mình xin quà nha!", "Đừng ép mình vào góc hoài, mình sợ góc tường rồi!", "Bạn bóp mình mềm tay vậy chắc điểm Hoá cao lắm 😎", "Hỏi nhỏ: bạn có đang trốn học bài không đó? 🤭", "Mình méo xệch rồi, nhìn xấu lắm hả?", "Nén khí thì thể tích giảm, nén mình thì mình giảm nhan sắc 😭", "Làm xong 1 câu, mình nhảy múa cho bạn xem nha!", "Bạn bóp mình, mình bóp lại… à mình không có tay.", "Chuỗi học hôm nay có nguy cơ tắt đó nha 🔥👀", "Mình thích mùi… mình đâu có mũi, hihi!", "Một, hai, ba… bụp! Bạn vừa tạo ra tiếng thạch rồi!", "Mình là chất lượng nhất lớp đó, chứ không phải chất khí 😎", "Làm đúng thì mình mừng như Na gặp Cl vậy!", "Bạn mà làm hết quiz, mình tặng một nụ cười!", "Mình đã học thuộc bảng tuần hoàn rồi, bạn thì sao?", "Đừng lo, mình chỉ trêu thôi, bạn học giỏi mà!"],GUS_ANGRY=["Dỗi rồi nha! Chọc nhiều quá đó 😤", "Hừ! Bóp nữa là mình phồng má lên đó!", "Mình giận 3 giây thôi, rồi hết giận ngay.", "Mình giận mà vẫn mềm nè, hù ai được!"],GUS_DIZZY=["Quay mòng mòng luôn rồi 😵‍💫", "Ối chóng mặt, thế giới xoay như electron!", "Mình thấy sao bay quanh đầu rồi nè ⭐"],GUS_WAKE=["Hả? Ai gọi mình dậy thế? Hihi chào bạn!", "Oáp… dậy học Hoá tiếp nào!"],GUS_SLEEP=["Zzz… mơ thấy bảng tuần hoàn…", "Zzz… 5 phút nữa thôi mà…"];
+const GN=28,GR=25,GK=GR/38,TN=9,TL=5.2;
+const GUS={el:null,svg:null,bub:null,c:{x:0,y:0},P:[],f:null,raf:0,t0:0,ac:null,tm:0,last:-1,press:0,box:{l:0,t:0,r:0,b:0}};
+window.GUS=GUS;
+GUS.say=(t,ms)=>{const b=GUS.bub;if(!b)return;b.textContent=t;b.classList.add('on');clearTimeout(GUS.tm);GUS.tm=setTimeout(()=>b.classList.remove('on'),ms||2600)};
+GUS.setMood=(m,ms)=>{GUS.mood=m;GUS.moodUntil=performance.now()+ms};
+GUS.pick=a=>a[Math.floor(Math.random()*a.length)];
+GUS.sayRand=()=>{if(Math.random()<.45){GUS.say(GUS.pick(GUS_TEASE),3400);return}let i;do{i=Math.floor(Math.random()*GUS_SAY.length)}while(i===GUS.last&&GUS_SAY.length>1);GUS.last=i;GUS.say(GUS_SAY[i],3200)};
+GUS.wave=k=>{GUS.P.forEach((p,i)=>{const a=i/GN*6.2832;p.vx+=Math.cos(a)*k;p.vy+=Math.sin(a)*k})};
+GUS.squeak=()=>{try{GUS.ac=GUS.ac||new (window.AudioContext||window.webkitAudioContext)();const a=GUS.ac,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(520+Math.random()*120,a.currentTime);o.frequency.exponentialRampToValueAtTime(240,a.currentTime+.16);g.gain.setValueAtTime(.05,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.2);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.22)}catch(e){}};
+GUS.cheer=()=>{GUS.wave(6);GUS.setMood('love',2600);GUS.say(['Giỏi quá! 🎉','Chuẩn luôn!','Đúng rồi nè!','Tuyệt vời!'][Math.floor(Math.random()*4)],1800)};
+GUS.oops=()=>{GUS.wave(-3);GUS.setMood('sad',2600);GUS.say('Không sao, xem lời giải nha 💪',2200)};
+const GFACES={
+ok:`<circle cx="-11" cy="-4" r="6.5" fill="#fff"/><circle cx="11" cy="-4" r="6.5" fill="#fff"/><circle cx="-10" cy="-3" r="3.4" fill="#1e1b4b"/><circle cx="12" cy="-3" r="3.4" fill="#1e1b4b"/><circle cx="-9" cy="-4.3" r="1.1" fill="#fff"/><circle cx="13" cy="-4.3" r="1.1" fill="#fff"/><path d="M-8 9 Q0 17 8 9" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>`,
+blink:`<path d="M-17 -3 Q-11 1 -5 -3 M5 -3 Q11 1 17 -3" fill="none" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/><path d="M-8 9 Q0 17 8 9" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>`,
+press:`<path d="M-17 -7 L-7 -3 L-17 1 M17 -7 L7 -3 L17 1" fill="none" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="12" rx="5" ry="6" fill="#1e1b4b"/>`,
+happy:`<path d="M-17 -2 Q-11 -10 -5 -2 M5 -2 Q11 -10 17 -2" fill="none" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/><path d="M-10 6 Q0 22 10 6Z" fill="#1e1b4b"/><ellipse cx="0" cy="14" rx="4" ry="2.4" fill="#fb7185"/>`,
+love:`<path d="M-11 1 C-19 -5 -16 -12 -11 -8 C-6 -12 -3 -5 -11 1Z" fill="#fb2c6b"/><path d="M11 1 C3 -5 6 -12 11 -8 C16 -12 19 -5 11 1Z" fill="#fb2c6b"/><path d="M-8 8 Q0 17 8 8" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>`,
+sad:`<circle cx="-11" cy="-3" r="5" fill="#1e1b4b"/><circle cx="11" cy="-3" r="5" fill="#1e1b4b"/><circle cx="-12.4" cy="-4.5" r="1.5" fill="#fff"/><circle cx="9.6" cy="-4.5" r="1.5" fill="#fff"/><path d="M-18 -11 L-6 -8 M18 -11 L6 -8" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="-15" cy="7" rx="2" ry="3.4" fill="#7dd3fc"/><path d="M-7 15 Q0 9 7 15" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>`,
+dizzy:`<g fill="none" stroke="#1e1b4b" stroke-width="2"><g><circle cx="-11" cy="-4" r="6.5"/><circle cx="-11" cy="-4" r="3"/><animateTransform attributeName="transform" type="rotate" from="0 -11 -4" to="360 -11 -4" dur=".9s" repeatCount="indefinite"/></g><g><circle cx="11" cy="-4" r="6.5"/><circle cx="11" cy="-4" r="3"/><animateTransform attributeName="transform" type="rotate" from="0 11 -4" to="-360 11 -4" dur=".9s" repeatCount="indefinite"/></g><path d="M-9 12 q4.5 -5 9 0 t9 0" stroke-linecap="round"/></g>`,
+sleep:`<path d="M-17 -4 Q-11 1 -5 -4 M5 -4 Q11 1 17 -4" fill="none" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="0" cy="11" rx="3" ry="3.6" fill="#1e1b4b"/><text x="16" y="-14" font-size="11" font-weight="800" fill="#fff">z<animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></text><text x="24" y="-24" font-size="8" font-weight="800" fill="#fff">z<animate attributeName="opacity" values="0;1;0" dur="2s" begin=".6s" repeatCount="indefinite"/></text>`,
+tongue:`<path d="M-17 -3 Q-11 -10 -5 -3" fill="none" stroke="#1e1b4b" stroke-width="2.8" stroke-linecap="round"/><circle cx="11" cy="-4" r="6.5" fill="#fff"/><circle cx="12" cy="-3" r="3.4" fill="#1e1b4b"/><circle cx="13" cy="-4.3" r="1.1" fill="#fff"/><path d="M-8 8 Q0 13 8 8" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/><path d="M-2 10 Q0 21 4 10Z" fill="#fb7185"/>`,
+angry:`<circle cx="-11" cy="-3" r="4.4" fill="#1e1b4b"/><circle cx="11" cy="-3" r="4.4" fill="#1e1b4b"/><path d="M-19 -12 L-5 -7 M19 -12 L5 -7" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/><path d="M-7 13 Q0 8 7 13" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="-21" cy="8" rx="6" ry="3.6" fill="#ef4444" opacity=".55"/><ellipse cx="21" cy="8" rx="6" ry="3.6" fill="#ef4444" opacity=".55"/>`,
+wow:`<circle cx="-11" cy="-4" r="8" fill="#fff"/><circle cx="11" cy="-4" r="8" fill="#fff"/><circle cx="-11" cy="-4" r="3.2" fill="#1e1b4b"/><circle cx="11" cy="-4" r="3.2" fill="#1e1b4b"/><ellipse cx="0" cy="12" rx="4" ry="5.5" fill="#1e1b4b"/>`};
+function gusPath(){
+ const P=GUS.P,N=GN;let d='M'+P[0].x.toFixed(1)+' '+P[0].y.toFixed(1);
+ for(let i=0;i<N;i++){const p0=P[(i+N-1)%N],p1=P[i],p2=P[(i+1)%N],p3=P[(i+2)%N];
+  d+=`C${(p1.x+(p2.x-p0.x)/6).toFixed(1)} ${(p1.y+(p2.y-p0.y)/6).toFixed(1)} ${(p2.x-(p3.x-p1.x)/6).toFixed(1)} ${(p2.y-(p3.y-p1.y)/6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`}
+ return d+'Z'}
+function gusTail(g,ts,dt,cx,cy,R){
+ if(!g.T){g.T=[...Array(TN)].map(()=>({x:cx,y:cy,ox:cx,oy:cy}))}
+ const T=g.T,ia=Math.round(N_ANCH*GN),A=g.P[ia%GN],ax=A.x*.8+cx*.2,ay=A.y*.8+cy*.2;
+ T[0].x=ax;T[0].y=ay;
+ const dx=ax-cx,dy=ay-cy,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl;
+ for(let i=1;i<TN;i++){const n=T[i],vx=(n.x-n.ox)*.9,vy=(n.y-n.oy)*.9;n.ox=n.x;n.oy=n.y;
+  const sw=Math.sin(ts/520-i*.6)*.05*i/TN;
+  n.x+=vx+(ux*.07-uy*sw)*dt;n.y+=vy+(.14+uy*.07+ux*sw)*dt}
+ for(let k=0;k<3;k++)for(let i=1;i<TN;i++){const a=T[i-1],b=T[i];let ex=b.x-a.x,ey=b.y-a.y,d=Math.hypot(ex,ey)||.01,df=(d-TL)/d;
+  if(i===1){b.x-=ex*df;b.y-=ey*df}else{a.x+=ex*df*.5;a.y+=ey*df*.5;b.x-=ex*df*.5;b.y-=ey*df*.5}
+  T[0].x=ax;T[0].y=ay}
+ let d='M'+T[0].x.toFixed(1)+' '+T[0].y.toFixed(1);
+ for(let i=1;i<TN-1;i++){const mx=(T[i].x+T[i+1].x)/2,my=(T[i].y+T[i+1].y)/2;d+=`Q${T[i].x.toFixed(1)} ${T[i].y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`}
+ g.tailEl.setAttribute('d',d);g.tail2El.setAttribute('d',d);
+ const e=T[TN-1];g.tipEl.setAttribute('cx',e.x.toFixed(1));g.tipEl.setAttribute('cy',e.y.toFixed(1))}
+const N_ANCH=.25;
+function gusStep(ts){
+ const g=GUS,dt=Math.min(2,(ts-(g.t0||ts))/16.7);g.t0=ts;
+ const W=innerWidth,H=innerHeight,R=GR,N=GN,P=g.P,f=g.f,fr=15,M=4;
+ const br=1+Math.sin(ts/1100)*.012;
+ let px=0,py=0,cnt=0;
+ if(f){g.press=Math.min(1,g.press+.2*dt);
+  g.c.x+=(f.x-f.px)*.55;g.c.y+=(f.y-f.py)*.55;f.px=f.x;f.py=f.y}
+ else g.press=Math.max(0,g.press-.12*dt);
+ g.c.x=Math.max(14,Math.min(W-14,g.c.x));g.c.y=Math.max(14,Math.min(H-14,g.c.y));
+ if(!f){const tx=Math.max(R+6,Math.min(W-R-6,g.c.x)),ty=Math.max(R+6,Math.min(H-R-6,g.c.y));g.c.x+=(tx-g.c.x)*.05*dt;g.c.y+=(ty-g.c.y)*.05*dt}
+ for(let i=0;i<N;i++){const p=P[i],a=i/N*6.2832,tx=g.c.x+Math.cos(a)*R*br,ty=g.c.y+Math.sin(a)*R*br,pa=P[(i+N-1)%N],pb=P[(i+1)%N];
+  p.vx+=((tx-p.x)*.12+((pa.x+pb.x)/2-p.x)*.1)*dt;p.vy+=((ty-p.y)*.12+((pa.y+pb.y)/2-p.y)*.1)*dt;
+  if(f){const dx=f.x-p.x,dy=f.y-p.y,dd=Math.hypot(dx,dy),w=Math.exp(-(dd*dd)/(2*30*30));p.vx+=dx*.05*w*dt;p.vy+=dy*.05*w*dt}
+  const dm=Math.pow(.82,dt);p.vx*=dm;p.vy*=dm;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(f){const dx=p.x-f.x,dy=p.y-f.y,dd=Math.hypot(dx,dy);if(dd<fr){const k=fr/(dd||.01),nx=f.x+(dd?dx:1)*k,ny=f.y+(dd?dy:0)*k;px+=nx-p.x;py+=ny-p.y;cnt++;p.x=nx;p.y=ny;p.vx*=.3;p.vy*=.3}}
+  p.x=Math.max(M,Math.min(W-M,p.x));p.y=Math.max(M,Math.min(H-M,p.y))}
+ if(cnt){g.c.x+=px/cnt*.5;g.c.y+=py/cnt*.5}
+ let l=1e9,t=1e9,r=-1e9,b=-1e9,sx=0,sy=0;
+ for(const p of P){l=Math.min(l,p.x);r=Math.max(r,p.x);t=Math.min(t,p.y);b=Math.max(b,p.y);sx+=p.x;sy+=p.y}
+ const cx=sx/N,cy=sy/N,fw=Math.max(.6,Math.min(1.25,(r-l)/(2*R))),fh=Math.max(.6,Math.min(1.25,(b-t)/(2*R)));
+ gusTail(g,ts,dt,cx,cy,R);
+ g.pathEl.setAttribute('d',gusPath());
+ g.faceEl.setAttribute('transform',`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${(fw*GK).toFixed(3)} ${(fh*GK).toFixed(3)})`);
+ const sq=g.press>.4||fw<.82||fh<.82;
+ let m;if(g.moodUntil>ts)m=g.mood;else if(sq)m='press';else if(ts-g.lastTouch>45000)m='sleep';else m=(ts%3600<140)?'blink':'ok';
+ if(!f&&!g.chat&&ts-g.lastTouch>18000&&ts-g.lastTouch<45000){g.chat=1;GUS.setMood('tongue',2200);GUS.say(GUS_TEASE[Math.floor(Math.random()*GUS_TEASE.length)],3400)}
+ if(m!==g.cur){if(g.fm[g.cur])g.fm[g.cur].style.display='none';g.fm[m].style.display='';g.cur=m}
+ const e=g.el.style;e.transform=`translate(${(l-8).toFixed(0)}px,${(t-8).toFixed(0)}px)`;e.width=(r-l+16)+'px';e.height=(b-t+16)+'px';
+ g.box={l,t,r,b};
+ const bb=g.bub;if(bb.classList.contains('on')){const bw=bb.offsetWidth,bh=bb.offsetHeight;let bx=Math.max(6,Math.min(W-bw-6,cx-bw/2)),by=t-bh-10;if(by<6)by=b+10;bb.style.transform=`translate(${bx.toFixed(0)}px,${by.toFixed(0)}px)`}
+ g.raf=requestAnimationFrame(gusStep)}
+function startGus(){
+ if(GUS.el||!MASCOT_ON)return;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='gsv';
+ svg.innerHTML=`<defs><radialGradient id="gb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#b9fff1"/><stop offset=".55" stop-color="#5eead4"/><stop offset="1" stop-color="#8b5cf6"/></radialGradient></defs><path id="gt" fill="none" stroke="#b98a52" stroke-width="4.4" stroke-linecap="round"/><path id="gt2" fill="none" stroke="#6b4a24" stroke-width="4.4" stroke-dasharray="1.4 3.2" opacity=".55"/><circle id="gtp" r="2.6" fill="#8a6234"/><path id="gp" fill="url(#gb)" stroke="#ffffff66" stroke-width="1.5" stroke-linejoin="round"/><g id="gfc"><ellipse cx="-15" cy="-20" rx="7" ry="11" fill="#fff" opacity=".42" transform="rotate(25 -15 -20)"/><ellipse cx="-21" cy="8" rx="5" ry="3" fill="#fb7185" opacity=".6"/><ellipse cx="21" cy="8" rx="5" ry="3" fill="#fb7185" opacity=".6"/>${Object.entries(GFACES).map(([k,v])=>`<g class="fm" data-m="${k}" style="display:none">${v}</g>`).join("")}</g>`;
+ document.body.appendChild(svg);
+ const el=document.createElement('div');el.id='gus';document.body.appendChild(el);
+ const bub=document.createElement('div');bub.id='gbub';document.body.appendChild(bub);
+ Object.assign(GUS,{el,svg,bub,pathEl:svg.querySelector('#gp'),tailEl:svg.querySelector('#gt'),tail2El:svg.querySelector('#gt2'),tipEl:svg.querySelector('#gtp'),T:null,faceEl:svg.querySelector('#gfc'),fm:Object.fromEntries([...svg.querySelectorAll('.fm')].map(x=>[x.dataset.m,x])),cur:'',mood:'',moodUntil:0,lastTouch:performance.now(),chat:0,pokes:[],f:null,press:0});
+ GUS.c={x:innerWidth-GR-28,y:innerHeight*.6};
+ GUS.P=[...Array(GN)].map((_,i)=>{const a=i/GN*6.2832;return{x:GUS.c.x+Math.cos(a)*GR,y:GUS.c.y+Math.sin(a)*GR,vx:0,vy:0}});
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);GUS.f={x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,t:performance.now(),moved:0,sx:e.clientX,sy:e.clientY};GUS.squeak();const nw=performance.now(),G=GUS;G.pokes=G.pokes.filter(t=>nw-t<6000);G.pokes.push(nw);const wasSleep=G.cur==='sleep';G.lastTouch=nw;G.chat=0;
+  if(wasSleep){G.setMood('wow',1400);G.say(G.pick(GUS_WAKE),3000)}
+  else if(G.pokes.length>=8){G.setMood('dizzy',2400);G.say(G.pick(GUS_DIZZY),3000)}
+  else if(G.pokes.length>=4){G.setMood('angry',2200);G.say(G.pick(GUS_ANGRY),3000)}
+  else GUS.sayRand()});
+ el.addEventListener('pointermove',e=>{const f=GUS.f;if(!f)return;f.x=e.clientX;f.y=e.clientY;f.moved=Math.max(f.moved,Math.hypot(e.clientX-f.sx,e.clientY-f.sy))});
+ const up=()=>{const f=GUS.f;if(!f)return;GUS.f=null;GUS.wave(2.5);GUS.lastTouch=performance.now();const held=performance.now()-f.t;if(GUS.mood==='angry'&&GUS.moodUntil>performance.now())return;if(held>1800){GUS.setMood('dizzy',2200);GUS.say(GUS.pick(['Phù… suýt hết hơi! 😮‍💨',...GUS_DIZZY]),3000)}else if(Math.random()<.4)GUS.setMood('tongue',1600);else GUS.setMood('happy',1400)};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ addEventListener('resize',()=>{GUS.c.x=Math.min(GUS.c.x,innerWidth-14);GUS.c.y=Math.min(GUS.c.y,innerHeight-14)});
+ GUS.t0=0;GUS.raf=requestAnimationFrame(gusStep);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(GUS.raf);else if(GUS.el){GUS.t0=0;GUS.raf=requestAnimationFrame(gusStep)}});
+}
+function stopGus(){cancelAnimationFrame(GUS.raf);['el','svg','bub'].forEach(k=>{if(GUS[k]){GUS[k].remove();GUS[k]=null}})}
+
+/* ====== NÚT CHAT TRÒN: AI hoặc Trợ giảng ====== */
+const AI_SYS="Bạn là gia sư Hoá học kiên nhẫn, giúp học sinh THPT ôn thi HSA. Trả lời bằng tiếng Việt, ngắn gọn, đúng bản chất, giải từng bước khi là bài tính. Viết công thức bằng kí hiệu Unicode (H₂SO₄, Ca²⁺, →). Không dùng tiêu đề, bảng hay in đậm bằng dấu sao. Nếu không chắc thì nói rõ. Chỉ nói về học tập Hoá học; việc khác thì nhẹ nhàng đưa về chủ đề học.";
+let AIS=null,AIH=[],AIBUSY=false,AIAB=null;
+function startFab(){
+ if(document.getElementById('fab'))return;
+ const fab=document.createElement('div');fab.id='fab';
+ fab.innerHTML=`<button class="sat s2" id="fta" aria-label="Trợ giảng">👩‍🏫<small>Trợ giảng, hỏi đáp</small></button><button class="sat s1" id="fai" aria-label="Hỏi AI" style="display:none">🤖<small>Hỏi AI</small></button><button class="fb" id="fbt" aria-label="Chat">💬</button>`;
+ document.body.appendChild(fab);
+ const q=s=>fab.querySelector(s),setOpen=o=>{fab.classList.toggle('open',o);q('#fbt').textContent=o?'✕':'💬'};
+ q('#fbt').onclick=e=>{e.stopPropagation();setOpen(!fab.classList.contains('open'))};
+ document.addEventListener('pointerdown',e=>{if(fab.classList.contains('open')&&!fab.contains(e.target))setOpen(false)});
+ q('#fta').onclick=()=>{setOpen(false);qa()};
+ q('#fai').onclick=()=>{setOpen(false);openAI()};
+ Promise.resolve().then(()=>claude.use('sample')).then(s=>{AIS=s;if(s)q('#fai').style.display=''}).catch(()=>{});
+}
+function openAI(){
+ let p=document.getElementById('aip');
+ if(!p){p=document.createElement('div');p.id='aip';
+  p.innerHTML=`<div class="ah"><span style="font-size:1.4rem">🤖</span><b>Hỏi AI về Hoá</b><button class="ib" id="aix">✕</button></div><div class="am" id="aim"></div><div class="ar"><input id="aii" placeholder="Hỏi một câu về Hoá…" maxlength="500"><button class="btn" id="ais">Gửi</button></div>`;
+  document.body.appendChild(p);
+  p.querySelector('#aix').onclick=()=>p.classList.remove('on');
+  const go=()=>{const i=p.querySelector('#aii'),v=i.value.trim();if(v){i.value='';aiSend(v)}};
+  p.querySelector('#ais').onclick=go;p.querySelector('#aii').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  aiDraw()}
+ p.classList.add('on');setTimeout(()=>{const i=p.querySelector('#aii');if(i)i.focus()},150)}
+function aiDraw(){
+ const m=document.getElementById('aim');if(!m)return;m.textContent='';
+ if(!AIH.length){const w=document.createElement('div');w.className='mg a';w.textContent='Chào bạn! Mình là trợ lý AI. Bạn hỏi bài Hoá nào cũng được, mình giải từng bước nha.';m.appendChild(w);
+  const sg=document.createElement('div');sg.className='sg';['Giải thích pH là gì','Đồng vị khác gì đồng phân?','Cách tính pH khi trộn axit với bazơ','Mẹo nhớ dãy hoạt động kim loại'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>aiSend(t);sg.appendChild(b)});m.appendChild(sg);return}
+ AIH.forEach(x=>{const d=document.createElement('div');d.className='mg '+(x.role==='user'?'u':'a');d.textContent=x.content;m.appendChild(d)});m.scrollTop=m.scrollHeight}
+async function aiSend(txt){
+ if(AIBUSY||!AIS)return;AIBUSY=true;AIH.push({role:'user',content:txt});AIH.push({role:'assistant',content:'Đang suy nghĩ…'});aiDraw();
+ const idx=AIH.length-1;let win=AIH.slice(0,-1).slice(-9);while(win.length&&win[0].role!=='user')win.shift();
+ const msgs=win.map((x,i)=>i===0?{role:'user',content:AI_SYS+'\n\nHọc sinh hỏi: '+x.content}:x);
+ try{AIAB=new AbortController();
+  const r=await AIS(msgs,{cache:false,signal:AIAB.signal,onText:({text})=>{AIH[idx].content=String(text).replace(/\*\*/g,'');aiDraw()}});
+  AIH[idx].content=String(r.text||'').replace(/\*\*/g,'')||'Mình chưa trả lời được, bạn hỏi lại nhé.'}
+ catch(e){AIH[idx].content=e&&e.code==='not_granted'?'Bạn cần cho phép dùng AI khi hộp thoại hiện ra, rồi hỏi lại nhé.':e&&e.code==='rate_limited'?'Bạn hỏi nhanh quá, đợi một chút rồi hỏi lại nhé.':'Chưa kết nối được AI lúc này, bạn thử lại sau nhé.'}
+ AIBUSY=false;aiDraw()}
+
+/* ====== BÓNG BÓNG CHÀO KHI VÀO ====== */
+const GW_FEEL=[{"q": "Hôm nay bạn thấy thế nào?", "o": [{"t": "😄 Tuyệt vời!", "r": "Tuyệt quá! Năng lượng này dùng để chinh phục Hoá thôi 🚀", "e": "hi"}, {"t": "🙂 Bình thường", "r": "Bình thường cũng tốt mà, mình học từng chút một nhé.", "e": "mid"}, {"t": "😴 Hơi mệt", "r": "Mệt thì mình học nhẹ nhàng thôi, làm 1 câu cũng là thắng rồi 💙", "e": "low"}, {"t": "😣 Hơi chán", "r": "Chán là bình thường đó. Mình chơi quiz cho đỡ chán nha!", "e": "low"}]}, {"q": "Tối qua bạn ngủ ngon không?", "o": [{"t": "😴 Ngon lắm", "r": "Ngủ đủ giúp nhớ bài lâu hơn đó, hôm nay học là vào ngay!", "e": "hi"}, {"t": "😐 Tạm được", "r": "Vậy hôm nay mình học vừa sức nha.", "e": "mid"}, {"t": "🥱 Ngủ ít quá", "r": "Hôm nay mình học nhẹ thôi, tối nay đi ngủ sớm bù nha 🌙", "e": "low"}]}, {"q": "Bạn có thấy áp lực vì kì thi không?", "o": [{"t": "😎 Không, ổn lắm", "r": "Tinh thần thế là chuẩn bài rồi!", "e": "hi"}, {"t": "🙂 Một chút", "r": "Một chút áp lực giúp mình tập trung, nhưng đừng để nó đè bạn nhé.", "e": "mid"}, {"t": "😟 Khá nhiều", "r": "Mình hiểu. Chia bài ra từng phần nhỏ, mỗi ngày một ít là được, không cần vội.", "e": "low"}, {"t": "😣 Rất nhiều", "r": "Hít thở sâu một cái nè. Bạn không phải làm hết trong hôm nay. Mình đi cùng bạn từng bước nhé 🫧", "e": "low"}]}, {"q": "Hôm nay có điều gì làm bạn vui không?", "o": [{"t": "✨ Có chứ!", "r": "Tuyệt! Giữ niềm vui đó khi học nha.", "e": "hi"}, {"t": "🙂 Cũng bình thường", "r": "Vậy để mình góp vui: làm đúng 1 câu là có niềm vui nhỏ liền 😄", "e": "mid"}, {"t": "😔 Chưa có gì", "r": "Không sao, để mình và bạn tạo niềm vui nhỏ đầu tiên bằng một câu quiz nhé 🫧", "e": "low"}]}, {"q": "Bạn đã uống nước chưa?", "o": [{"t": "💧 Rồi", "r": "Giỏi! H₂O luôn là chất hỗ trợ tốt cho não đó.", "e": "hi"}, {"t": "🥤 Chưa", "r": "Đi uống một ly rồi quay lại nha, mình đợi!", "e": "mid"}, {"t": "😅 Quên mất", "r": "Mình nhắc rồi đó nha, uống đi nè 💧", "e": "mid"}]}],GW_GOAL=[{"q": "Hôm nay bạn định học Hoá bao lâu?", "o": [{"t": "15 phút", "r": "15 phút mà đều đặn còn hơn học dồn đó!"}, {"t": "30 phút", "r": "30 phút là quá ổn rồi!"}, {"t": "1 tiếng", "r": "1 tiếng, chắc lắm! Nhớ nghỉ giải lao nha."}, {"t": "Hơn 1 tiếng", "r": "Chăm quá! Cứ 45 phút nghỉ 5 phút cho đỡ mệt nhé."}]}, {"q": "Mục tiêu hôm nay của bạn là gì?", "o": [{"t": "✍️ Làm vài câu quiz", "r": "Quiz nhanh gọn, bắt đầu thôi!"}, {"t": "📖 Đọc lại lý thuyết", "r": "Đọc xong nhớ làm vài câu để chắc kiến thức nhé."}, {"t": "📝 Làm một đề thi", "r": "Làm đề là cách luyện tốt nhất, cố lên!"}, {"t": "💬 Hỏi bài chưa hiểu", "r": "Chỗ nào chưa hiểu thì bấm nút chat tròn để hỏi AI hoặc trợ giảng nha!"}]}, {"q": "Phần nào của Hoá làm bạn thấy khó nhất?", "o": [{"t": "🧮 Tính toán", "r": "Tính toán cần luyện nhiều, làm từng bước là quen thôi."}, {"t": "🧠 Nhớ công thức", "r": "Học hiểu bản chất thì nhớ lâu hơn học vẹt đó."}, {"t": "👀 Đọc hiểu đề", "r": "Đọc kĩ, gạch chân dữ kiện là xong nửa bài rồi."}, {"t": "🤷 Chưa biết nữa", "r": "Không sao, cứ học rồi mình sẽ biết chỗ cần củng cố."}]}, {"q": "Hôm nay bạn muốn học theo kiểu nào?", "o": [{"t": "🌿 Nhẹ nhàng", "r": "Nhẹ nhàng mà đều, mình đi chậm cùng bạn."}, {"t": "💪 Chăm chỉ", "r": "Chăm chỉ thế này điểm cao là chuyện sớm muộn!"}, {"t": "🚀 Bứt phá", "r": "Bứt phá thôi! Làm một đề thi thử luôn nhé."}, {"t": "🎮 Chơi quiz cho vui", "r": "Quiz cho vui, vừa chơi vừa nhớ bài, quá hợp lý!"}]}, {"q": "Kì thi còn bao xa với bạn?", "o": [{"t": "😰 Sắp thi rồi", "r": "Nước rút rồi! Ưu tiên làm đề và xem lại câu sai nhé."}, {"t": "📅 Còn vài tuần", "r": "Vài tuần là đủ ôn chắc nếu đều đặn mỗi ngày."}, {"t": "🗓️ Còn vài tháng", "r": "Còn nhiều thời gian, mình đặt nền tảng thật chắc nha."}, {"t": "🤔 Chưa biết", "r": "Không sao, cứ học đều mỗi ngày là an toàn nhất."}]}, {"q": "Bạn muốn mình trêu hay động viên nhiều hơn?", "o": [{"t": "🤭 Trêu nhiều hơn", "r": "Được thôi, chuẩn bị tinh thần nha, hí hí!"}, {"t": "💪 Động viên nhiều hơn", "r": "Mình sẽ cổ vũ bạn hết mình!"}, {"t": "😄 Cả hai!", "r": "Chuẩn luôn, vừa vui vừa có động lực!"}]}],GW_QUIZ=[{"q": "Nước tinh khiết ở 25 °C có pH bằng bao nhiêu?", "ok": 1, "o": [{"t": "5"}, {"t": "7"}, {"t": "9"}, {"t": "14"}], "ry": "Đúng rồi! Nước tinh khiết trung tính nên pH = 7.", "rn": "Chưa đúng nè. Nước tinh khiết trung tính nên pH = 7."}, {"q": "Kí hiệu hoá học của sắt là gì?", "ok": 0, "o": [{"t": "Fe"}, {"t": "S"}, {"t": "Si"}, {"t": "F"}], "ry": "Đúng rồi! Sắt có kí hiệu Fe.", "rn": "Chưa đúng nè. Sắt có kí hiệu Fe."}, {"q": "Nguyên tử cacbon có bao nhiêu proton?", "ok": 1, "o": [{"t": "4"}, {"t": "6"}, {"t": "8"}, {"t": "12"}], "ry": "Đúng rồi! Cacbon có Z = 6 nên có 6 proton.", "rn": "Chưa đúng nè. Cacbon có Z = 6 nên có 6 proton."}, {"q": "Chất nào sau đây là axit mạnh?", "ok": 1, "o": [{"t": "CH₃COOH"}, {"t": "HCl"}, {"t": "H₂S"}, {"t": "HF"}], "ry": "Đúng rồi! HCl là axit mạnh, phân li hoàn toàn.", "rn": "Chưa đúng nè. HCl là axit mạnh, phân li hoàn toàn."}, {"q": "Khí nào làm đục nước vôi trong?", "ok": 2, "o": [{"t": "O₂"}, {"t": "N₂"}, {"t": "CO₂"}, {"t": "H₂"}], "ry": "Đúng rồi! CO₂ tạo kết tủa CaCO₃ làm nước vôi đục.", "rn": "Chưa đúng nè. CO₂ tạo kết tủa CaCO₃ làm nước vôi đục."}, {"q": "Kim loại nào ở thể lỏng ở điều kiện thường?", "ok": 1, "o": [{"t": "Na"}, {"t": "Hg"}, {"t": "Fe"}, {"t": "Al"}], "ry": "Đúng rồi! Thuỷ ngân (Hg) là kim loại lỏng.", "rn": "Chưa đúng nè. Thuỷ ngân (Hg) là kim loại lỏng."}, {"q": "Công thức hoá học của muối ăn là gì?", "ok": 1, "o": [{"t": "KCl"}, {"t": "NaCl"}, {"t": "CaCl₂"}, {"t": "NaOH"}], "ry": "Đúng rồi! Muối ăn là natri clorua, NaCl.", "rn": "Chưa đúng nè. Muối ăn là natri clorua, NaCl."}],GW_FINAL=["Mỗi câu bạn làm hôm nay là một bước gần mục tiêu hơn. Đừng nản nhé, mình luôn ở đây! 💪", "Sai một câu không sao cả, sai là lúc bạn học được nhiều nhất. Cứ tiến lên nha!", "Bạn không cần hoàn hảo, chỉ cần đều đặn. Đều đặn thì chuỗi học sẽ dài ra và điểm sẽ lên 🔥", "Hoá học giống như phản ứng: cần thời gian và nhiệt độ. Bạn cứ kiên nhẫn, kết quả sẽ đến!", "Hôm qua bạn đã cố gắng, hôm nay mình cùng cố gắng tiếp. Bạn làm được mà!", "Khó thì chia nhỏ ra, từng bước từng bước, núi nào cũng leo được ⛰️", "Tin mình đi, bạn giỏi hơn bạn nghĩ nhiều. Bắt đầu với một câu thôi nhé!", "Đừng so sánh với ai, chỉ cần hôm nay bạn tiến bộ hơn hôm qua một chút là đủ 🌟", "Mệt thì nghỉ chút, nhưng đừng bỏ cuộc nha. Mình đợi bạn ở đây!", "Mỗi ngày một ít, rồi bạn sẽ ngạc nhiên vì mình đã đi xa đến thế. Cố lên!", "Bạn đã mở web ra học là đã thắng được sự lười rồi. Giờ chỉ cần làm tiếp thôi 🎉", "Không nản chí nhé! Những điều khó nhất lúc đầu thường sẽ trở thành thế mạnh của bạn."],GW_LOW=["Hôm nay bạn mệt cũng không sao. Làm 1 câu thôi cũng là đáng khen rồi, mình ở đây với bạn 💙", "Học chậm một chút cũng được, miễn là bạn không bỏ cuộc. Mình tin bạn!", "Bạn đã rất cố gắng rồi. Hôm nay học nhẹ nhàng thôi, mai mình tăng tốc nhé 🌿", "Nếu thấy nặng nề, cứ chia nhỏ ra: 5 phút thôi, rồi nghỉ. Bạn làm được mà!", "Có những ngày khó khăn, nhưng những ngày như vậy bạn vẫn học thì đáng tự hào lắm đó 🌟", "Đừng nản chí nhé. Mỗi bước nhỏ hôm nay là nền cho kết quả lớn sau này. Mình luôn cổ vũ bạn!"];
+function startWelcome(){
+ if(!MASCOT_ON||!GUS.el||document.getElementById('gdlg'))return;
+ const pk=a=>a[Math.floor(Math.random()*a.length)];
+ const nm=(MY_NAME||PNAME||'bạn'),h=new Date().getHours(),tod=h<11?'buổi sáng':h<14?'buổi trưa':h<18?'buổi chiều':'buổi tối';
+ const q1=pk(GW_FEEL),q2=pk([...GW_GOAL,...GW_QUIZ]);
+ const W={en:'mid'},el=document.createElement('div');el.id='gdlg';document.body.appendChild(el);
+ const close=()=>{el.remove();GUS.setMood('happy',1200)};
+ const hd=(n)=>`<div class="gh">🫧 Bóng Bóng<i>${n}</i></div>`;
+ const bind=f=>el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>f(+b.dataset.c));
+ const skip=`<button class="gs" id="gsk">Để sau nha</button>`;
+ const fin=()=>{const low=W.en==='low';GUS.setMood('love',6000);GUS.wave(6);GUS.squeak();
+  el.innerHTML=hd('3/3')+`<p class="gt2">${esc(pk(low?GW_LOW:GW_FINAL))}</p><button class="gc" id="gok">Bắt đầu học thôi! 💪</button>`;el.querySelector('#gok').onclick=close};
+ const ask=(q,n,next)=>{
+  el.innerHTML=hd(n+'/3')+`<p class="gt2">${esc(q.q)}</p>`+q.o.map((o,i)=>`<button class="gc" data-c="${i}">${esc(o.t)}</button>`).join('')+skip;
+  el.querySelector('#gsk').onclick=close;
+  bind(i=>{const o=q.o[i];let r,ok=true;
+   if(q.ok!==undefined){ok=i===q.ok;r=ok?q.ry:q.rn}else{r=o.r;if(o.e)W.en=o.e}
+   if(ok){GUS.setMood('happy',3000);GUS.wave(3)}else GUS.setMood('wow',2200);
+   el.innerHTML=hd(n+'/3')+`<p class="gt2">${esc(q.q)}</p><p class="gr2">${esc(r)}</p><button class="gc" id="gnx">Tiếp ➜</button>`;
+   el.querySelector('#gnx').onclick=next})};
+ GUS.setMood('happy',4000);GUS.squeak();
+ el.innerHTML=hd('Xin chào')+`<p class="gt2">Chào ${tod}, ${esc(nm)}! 👋 Mình là Bóng Bóng.${STK&&STK.count>0?` Chuỗi học của bạn đang là ${STK.count} ngày 🔥`:''} Cùng trả lời 2 câu hỏi nhỏ rồi mình vào học nhé?</p><button class="gc" id="gst">Ừ, bắt đầu nào!</button>`+skip;
+ el.querySelector('#gsk').onclick=close;
+ el.querySelector('#gst').onclick=()=>ask(q1,1,()=>ask(q2,2,fin))}
+
+let ENTERED=false;
+function splash(msg){REDRAW=null;app.innerHTML=`<div class="hero" style="min-height:0;padding:28px 20px">${TILES.slice(0,3).map(t=>`<div class="t" style="left:${t[2]}%;top:${t[3]}px;animation-delay:${t[4]}s">${t[0]}<small>${t[1]}</small></div>`).join('')}<div class="tx" style="margin-top:70px"><span class="chip">HSA · TƯ DUY KHOA HỌC</span><h1>Hoá học<br>ôn thi HSA</h1></div></div><div class="card" style="text-align:center">${msg}</div>`}
+
+function authErr(e){const c=(e&&e.code)||'';
+ const m={'auth/invalid-credential':'Email hoặc mật khẩu chưa đúng.','auth/wrong-password':'Mật khẩu chưa đúng.','auth/user-not-found':'Chưa có tài khoản với email này. Bạn bấm Đăng ký nhé.','auth/email-already-in-use':'Email này đã có tài khoản. Bạn bấm Đăng nhập nhé.','auth/weak-password':'Mật khẩu cần ít nhất 6 ký tự.','auth/invalid-email':'Email chưa đúng định dạng.','auth/popup-closed-by-user':'Bạn đã đóng cửa sổ đăng nhập Google.','auth/cancelled-popup-request':'Đăng nhập Google bị huỷ, bạn thử lại nhé.','auth/popup-blocked':'Trình duyệt chặn cửa sổ Google. Bạn cho phép cửa sổ bật lên rồi thử lại.','auth/unauthorized-domain':'Địa chỉ web này chưa được thêm vào Firebase (mục Authorized domains).','auth/network-request-failed':'Mạng đang lỗi, bạn thử lại nhé.','auth/too-many-requests':'Thử quá nhiều lần, bạn đợi một lát rồi thử lại.','auth/operation-not-allowed':'Cách đăng nhập này chưa được bật trong Firebase.'};
+ return m[c]||('Không thực hiện được: '+(c||(e&&e.message)||'lỗi'))}
+function gate(mode){
+ mode=mode||'in';const reg=mode==='up';
+ splash(`<div class="big" style="margin:0">🔐</div><b>${reg?'Tạo tài khoản':'Đăng nhập để vào học'}</b>
+ <div style="text-align:left;margin-top:8px">
+ ${reg?'<label class="lb">Họ và tên</label><input id="au_n" autocomplete="name" maxlength="40" placeholder="Nguyễn Văn A">':''}
+ <label class="lb">Email</label><input id="au_e" type="email" autocomplete="email" placeholder="ten@gmail.com">
+ <label class="lb">Mật khẩu${reg?' (ít nhất 6 ký tự)':''}</label><input id="au_p" type="password" autocomplete="${reg?'new-password':'current-password'}">
+ <div id="au_m" class="sub" style="color:var(--c);min-height:20px"></div>
+ <button class="btn" id="au_go" style="width:100%">${reg?'Đăng ký':'Đăng nhập'}</button>
+ <div class="sub" style="text-align:center;margin:10px 0 6px">hoặc</div>
+ <button class="btn g" id="au_g" style="width:100%">🔵 Tiếp tục với Google</button>
+ <p class="sub" style="text-align:center;margin-top:12px">${reg?'Đã có tài khoản?':'Chưa có tài khoản?'} <button class="link" id="au_sw" style="font-size:.9rem">${reg?'Đăng nhập':'Đăng ký'}</button>${reg?'':' · <button class="link" id="au_fg" style="font-size:.9rem">Quên mật khẩu</button>'}</p></div>`);
+ const msg=t=>{$('#au_m').textContent=t},busy=b=>{['au_go','au_g'].forEach(i=>{$('#'+i).disabled=b})};
+ const run=async f=>{msg('');busy(true);try{await f();msg('Đang vào…');boot()}catch(e){msg(authErr(e));busy(false)}};
+ $('#au_sw').onclick=()=>gate(reg?'in':'up');
+ $('#au_g').onclick=()=>run(()=>FBAUTH.google());
+ $('#au_go').onclick=()=>run(async()=>{
+  const em=$('#au_e').value.trim(),pw=$('#au_p').value;
+  if(reg){const n=$('#au_n').value.trim();if(!n)throw{code:'',message:'Bạn nhập họ và tên nhé.'};await FBAUTH.signUp(n,em,pw)}else await FBAUTH.signIn(em,pw)});
+ const fg=$('#au_fg');if(fg)fg.onclick=async()=>{const em=$('#au_e').value.trim();if(!em){msg('Bạn nhập email trước rồi bấm Quên mật khẩu.');return}try{await FBAUTH.reset(em);msg('Đã gửi email đặt lại mật khẩu. Bạn kiểm tra hộp thư (cả mục Spam) nhé.')}catch(e){msg(authErr(e))}}}
+function needConfig(){splash(`<div class="big" style="margin:0">🛠️</div><b>Chưa cài đặt Firebase</b><p class="sub">Tệp <b>firebase-config.js</b> chưa có thông tin của bạn. Mở hướng dẫn, làm đến bước dán cấu hình rồi tải lại trang.</p>`)}
+
+function adminUsers(){REDRAW=null;
+ app.innerHTML=head('👥 Quản lý người dạy',1)+`<p class="sub">Người dạy được thêm tài liệu, hình, câu hỏi và trả lời Hỏi đáp. Bấm nút để cấp hoặc thu quyền.</p><div id="ulist"><p class="sub">Đang tải…</p></div>`;
+ $('#hm').onclick=home;let U={},E={};
+ const draw=()=>{const ids=Object.keys(U).sort((a,b)=>(U[a].name||'').localeCompare(U[b].name||''));
+  $('#ulist').innerHTML=ids.length?ids.map(id=>{const u=U[id],t=u.role==='teacher';return `<div class="card"><b>${esc(u.name||'(chưa có tên)')}</b><div class="sub" style="margin:2px 0 8px">${esc(E[id]||'')}</div><button class="btn ${t?'g':''}" data-id="${esc(id)}" data-r="${t?'student':'teacher'}">${t?'Thu quyền người dạy (đang là Người dạy)':'👩‍🏫 Cấp quyền người dạy'}</button></div>`}).join(''):'<p class="sub">Chưa có học viên nào đăng ký.</p>';
+  $('#ulist').querySelectorAll('button').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await DB.doc('users/'+b.dataset.id).update({role:b.dataset.r})}catch(e){alert('Không đổi được quyền.')}})};
+ DB.collection('users').onSnapshot(sn=>{U={};sn.docs.forEach(d=>U[d.id]=d.data());draw()});
+ DB.collection('private').onSnapshot(sn=>{E={};sn.docs.forEach(d=>E[d.id]=(d.data()||{}).email);draw()},()=>{})}
+splash('<p class="sub" style="margin:0">Đang kiểm tra đăng nhập…</p>');
+let IS_OWNER=false;
+async function boot(){
+ if(typeof FIREBASE_CONFIG==='undefined'||/DÁN|YOUR_|XXXX/.test(FIREBASE_CONFIG.apiKey||'')){needConfig();return}
+ try{
+  if(ENTERED)return;
+  USER=await claude.use('user');MYID=USER?await USER.id():null;
+  if(!MYID){gate();return}
+  IS_ED=!!(await USER.canEdit());IS_OWNER=!!(await USER.isOwner());
+  DB=await claude.use('db');if(!DB){gate();return}
+  ENTERED=true;
+  try{STK={...STK,...store.get(skey(),{})};MY_NAME=store.get('name-'+MYID,'');MASCOT_ON=store.get('mascot',true)!==false;
+   const ps=await USER.profiles([MYID]);PNAME=(ps[MYID]&&ps[MYID].name||'').split(' ').slice(-1)[0]||'';
+   const sn=await DB.doc('data/users/'+MYID+'/streak').get();if(sn.exists){const r=sn.data();if((r.last||'')>(STK.last||'')||(r.last===STK.last&&(r.count||0)>(STK.count||0)))STK={...STK,...r};STK.days=[...new Set([...(STK.days||[]),...(r.days||[])])].slice(-60)}}catch(e){}
+  if(IS_ED)ASSETS=await claude.use('assets');if(IS_ED&&!ASSETS)IS_ED=false;
+  home();startGus();startFab();startBar();setTimeout(startWelcome,1000);
+  const keep=()=>{if(REDRAW)REDRAW()};
+  const M={topics:v=>{CU.topics=v;mkTopics()},exams:v=>CU.exams=v,lessons:v=>CU.lessons=v,questions:v=>CU.questions=v,files:v=>CU.files=v,qa:v=>QA=v,ta:v=>TA=v};
+  Object.keys(M).forEach(k=>DB.collection(k).onSnapshot(sn=>{M[k](sn.docs.map(d=>({...d.data(),id:d.id})));keep()},()=>{}));
+ }catch(e){console.warn(e);if(!ENTERED)gate()}
+}
+boot();
+</script></body></html>
