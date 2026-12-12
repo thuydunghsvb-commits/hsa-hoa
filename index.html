@@ -2,6 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HSA Hoá · Ôn thi</title>
 <meta name="theme-color" content="#070b1a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HSA Hoá">
 <style>
 :root{--bg:#070b1a;--ink:#e8eefc;--mut:#93a2c7;--line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.07);--a:#5eead4;--b:#a78bfa;--c:#fbbf24;--ok:#34d399;--no:#fb7185}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -789,4 +790,5 @@ async function boot(){
  }catch(e){console.warn(e);if(!ENTERED)gate()}
 }
 boot();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
